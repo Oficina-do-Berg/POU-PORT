@@ -39,6 +39,8 @@ fi
 JAR_PATH=""
 if [ -f "$ROOT_DIR/pou-pc/target/pou-pc-1.0.0.jar" ]; then
     JAR_PATH="$ROOT_DIR/pou-pc/target/pou-pc-1.0.0.jar"
+elif [ -f "$ROOT_DIR/app/pou-pc.jar" ]; then
+    JAR_PATH="$ROOT_DIR/app/pou-pc.jar"
 elif [ -f "$ROOT_DIR/PouPC/app/pou-pc.jar" ]; then
     JAR_PATH="$ROOT_DIR/PouPC/app/pou-pc.jar"
 fi
