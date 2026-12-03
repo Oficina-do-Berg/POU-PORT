@@ -59,8 +59,10 @@ This repository hosts an unofficial **Native Desktop Port & Console Enhancement 
 Instead of running inside a heavy Android emulator, this port uses a **clean-room Java 21 Android Micro-Runtime + Dynamic DEX-to-JVM Bytecode Recompiler (`dex-translator` + ASM 9.11)** that strips ~27,000 third-party ad/tracker classes, translates the original game logic once on first boot, caches it locally, and executes Pou natively on **Windows (`x64`/`ARM64`)** and **Linux (`x64`/`ARM64` & Steam Deck)** with hardware-accelerated rendering, unlocked high frame rates, full console controller support, real-time offline progression, cheats menu, and **270 RecompLauncher Achievements**.
 
 > [!IMPORTANT]
-> **Clean-Room BYO-APK (*Bring Your Own APK*) Architecture:**  
-> This repository contains **zero copyrighted game assets, sprites, audio, or Zakeh/Pou APK binaries**. To build and play, you supply your own legally obtained **`Pou.apk`**; the built-in importer converts and caches everything locally in `<app>/saves/` on first launch.
+> **Clean-Room BYO-APK (*Bring Your Own APK*) & Recommended APK Version:**  
+> This repository contains **zero copyrighted game assets, sprites, audio, or Zakeh/Pou APK binaries**. To build and play, you supply your own legally obtained **`Pou.apk`**.
+>
+> **Tested Version:** **`Pou v1.4.141`** (`me.pou.app`) — **recommended** for guaranteed compatibility with all enhancements (Widescreen patches, High-FPS clock, Console Gamepad controls, Cheats, and all 270 Achievements). Other APK versions **may work**, as the importer dynamically translates bytecode and generates stubs, **but they have not been tested**.
 
 ---
 
@@ -92,7 +94,7 @@ Instead of running inside a heavy Android emulator, this port uses a **clean-roo
 ### Requirements
 1. **Windows 10/11** or **Linux** *(Ubuntu, Mint, Fedora, Debian, Arch, SteamOS / Steam Deck)*.
 2. **Java 21 (JDK 21)** — needed only to compile from source; packaged builds embed a minimal `jlink` JRE.
-3. Your own original **`Pou.apk`** file (`me.pou.app`).
+3. Your own original **`Pou.apk`** file (`me.pou.app`) — **`v1.4.141` recommended** *(other versions may work, but are untested)*.
 
 ### Step-by-Step
 1. **Download this repository:** click **`Code` -> `Download ZIP`** and extract it (or `git clone https://github.com/Oficina-do-Berg/POU-PORT.git`).
@@ -131,8 +133,10 @@ Este repositório traz um **Port Nativo não-oficial para Desktop (Windows e Lin
 Em vez de rodar em um emulador pesado de Android, este port utiliza um **Micro-Runtime Android em Java 21 + Recompilador Dinâmico DEX-para-JVM (`dex-translator` + ASM 9.11)** que remove ~27.000 classes de anúncios/rastreadores, converte e faz cache do bytecode do jogo localmente na primeira abertura, e executa o Pou nativamente no **Windows (`x64`/`ARM64`)** e **Linux (`x64`/`ARM64` e Steam Deck)** com renderização acelerada por GPU, FPS desbloqueado, suporte completo a controles de console, relógio em tempo real offline, menu de cheats e **270 Conquistas para o Recomp Launcher**.
 
 > [!IMPORTANT]
-> **Modelo Limpo (*Bring Your Own APK* / Traga Seu Próprio APK):**  
-> Este repositório **não hospeda nem distribui nenhum arquivo protegido por direitos autorais** (sem `.apk`, sprites, sons ou binários originais). Você fornece a sua própria cópia do **`Pou.apk`**, e o importador integrado converte tudo localmente dentro de `./PouPC/saves/`.
+> **Modelo Limpo (*Bring Your Own APK*) & Versão de APK Recomendada:**  
+> Este repositório **não hospeda nem distribui nenhum arquivo protegido por direitos autorais** (sem `.apk`, sprites, sons ou binários originais). Você fornece a sua própria cópia do **`Pou.apk`**.
+>
+> **Versão Testada:** **`Pou v1.4.141`** (`me.pou.app`) — **aconselhamos usar esta versão**, pois todos os patches de Widescreen, FPS alto, controles no Joystick, Cheats e as 270 Conquistas foram testados e validados nela. **Outras versões do APK podem funcionar** (pois o importador traduz o bytecode e gera stubs dinamicamente), **porém não foram testadas**.
 
 ---
 
@@ -162,7 +166,7 @@ Em vez de rodar em um emulador pesado de Android, este port utiliza um **Micro-R
 ### Pré-requisitos
 1. **Windows 10/11** ou **Linux** *(Ubuntu, Mint, Fedora, Debian, Arch, SteamOS / Steam Deck)*.
 2. **Java 21 (JDK 21)** para compilar *(o Maven é detectado ou baixado automaticamente na primeira compilação; a build final já embute uma JRE mínima própria)*.
-3. Sua cópia original do **`Pou.apk`** (`me.pou.app`).
+3. Sua cópia original do **`Pou.apk`** (`me.pou.app`) — **recomendado `v1.4.141`** *(outras versões podem funcionar, mas não foram testadas)*.
 
 ### Passo a Passo
 1. **Baixe este repositório:** clique em **`Code` -> `Download ZIP`** e extraia em uma pasta (ou clone com `git clone https://github.com/Oficina-do-Berg/POU-PORT.git`).
@@ -182,10 +186,13 @@ Este repositorio ofrece un **Port Nativo no oficial para Escritorio (Windows y L
 En lugar de usar un emulador de Android, implementa un **Micro-Runtime Android en Java 21 + Recompilador Dinámico DEX-a-JVM (`dex-translator` + ASM 9.11)** que elimina ~27.000 clases de anuncios/rastreadores, traduce el juego localmente al iniciar por primera vez y lo ejecuta de forma nativa en **Windows (`x64`/`ARM64`)** y **Linux (`x64`/`ARM64` y Steam Deck)** con pantalla ancha real, alto FPS, soporte completo de mando, reloj en tiempo real offline, menú de trucos y **270 Logros para Recomp Launcher**.
 
 > [!IMPORTANT]
-> **Arquitectura Limpia (*Bring Your Own APK* / Trae Tu Propio APK):**  
-> Este repositorio **no contiene archivos protegidos por derechos de autor** (sin `.apk`, sprites, audio ni binarios originales). Tú aportas tu propia copia de **`Pou.apk`** y el importador local lo prepara todo en `./PouPC/saves/`.
+> **Arquitectura Limpia (*Bring Your Own APK*) y Versión de APK Recomendada:**  
+> Este repositorio **no contiene archivos protegidos por derechos de autor** (sin `.apk`, sprites, audio ni binarios originales). Tú aportas tu propia copia de **`Pou.apk`**.
+>
+> **Versión Probada:** **`Pou v1.4.141`** (`me.pou.app`) — **se recomienda usar esta versión** para compatibilidad total garantizada con pantalla ancha, alto FPS, controles de mando, trucos y los 270 logros. **Otras versiones del APK pueden funcionar** gracias al traductor dinámico, **pero no han sido probadas**.
 
 ### Instalación Rápida (Windows y Linux)
+* **APK recomendado:** **`Pou v1.4.141`** (`me.pou.app`) — versión probada *(otras versiones pueden funcionar, sin garantía)*.
 * **Windows:** Haz doble clic en **`build.bat`** para compilar **`PouPC\PouPC.exe`** portátil (o inicia con **`play.bat`**).
 * **Linux / Steam Deck:** Ejecuta **`chmod +x play.sh build-linux.sh && ./build-linux.sh`** (o ejecuta **`./play.sh`** directamente con Java 21).
 * En el primer inicio, arrastra o selecciona tu **`Pou.apk`** original.
