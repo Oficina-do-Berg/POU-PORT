@@ -1,0 +1,59 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Pou PC — Ported by Berg",
+  "repo": "Oficina-do-Berg/POU-PORT",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your original copy of Pou for Android (.apk, me.pou.app).",
+      "role": "game",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "apk"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "PouPC.exe",
+      "play.sh"
+    ],
+    "args": [
+      "--apk",
+      "{input:game}",
+      "--data",
+      "{data}/saves"
+    ]
+  },
+  "saves": [
+    "{data}/saves/prefs/me.pou.app_preferences.json",
+    "{data}/saves/pou_achievements.json",
+    "{data}/saves/pc_settings.properties"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}/saves"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "open-saves",
+      "label": "Saves & Achievements",
+      "help": "Opens your local Pou saves, achievements, and PC settings folder.",
+      "open": "saves"
+    }
+  ],
+  "system": {
+    "windows": {
+      "version": "10"
+    },
+    "linux": {}
+  }
+}

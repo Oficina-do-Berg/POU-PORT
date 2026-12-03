@@ -1,0 +1,27 @@
+# Copyrighted Android game packages (Bring Your Own APK!)
+*.apk
+*.xapk
+
+# Built portable binaries, jlink JREs & local toolchains
+/PouPC/
+/PouPC-Linux/
+/pou-pc/.tools/
+/pou-pc/target/
+/pou-pc/docs/
+
+# Player personal saves, imported caches & PC settings
+/saves/
+/userdata/
+/pou-pc/saves/
+/pou-pc/userdata/
+
+# Logs & crash dumps
+*.log
+hs_err_pid*
+
+# IDEs & OS metadata
+/.idea/
+*.iml
+/.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1995 @@
+{
+  "format": 1,
+  "game": "pou-port",
+  "source": "events",
+  "console": "pc",
+  "versions": ">=1.0.0",
+  "achievements": [
+    {
+      "id": 1,
+      "title": "Growing Up",
+      "description": "Grow Pou into a Kid.",
+      "points": 10,
+      "type": "progression",
+      "event": "grow_kid"
+    },
+    {
+      "id": 2,
+      "title": "All Grown Up",
+      "description": "Grow Pou into an Adult.",
+      "points": 15,
+      "type": "progression",
+      "event": "grow_adult"
+    },
+    {
+      "id": 3,
+      "title": "Level 5",
+      "description": "Reach Level 5.",
+      "points": 5,
+      "type": "progression",
+      "event": "level_5"
+    },
+    {
+      "id": 4,
+      "title": "Level 10",
+      "description": "Reach Level 10.",
+      "points": 10,
+      "type": "progression",
+      "event": "level_10"
+    },
+    {
+      "id": 5,
+      "title": "Level 20",
+      "description": "Reach Level 20.",
+      "points": 10,
+      "type": "progression",
+      "event": "level_20"
+    },
+    {
+      "id": 6,
+      "title": "Level 30",
+      "description": "Reach Level 30.",
+      "points": 15,
+      "type": "progression",
+      "event": "level_30"
+    },
+    {
+      "id": 7,
+      "title": "Level 50",
+      "description": "Reach Level 50.",
+      "points": 20,
+      "type": "progression",
+      "event": "level_50"
+    },
+    {
+      "id": 8,
+      "title": "Level 75",
+      "description": "Reach Level 75.",
+      "points": 25,
+      "type": "progression",
+      "event": "level_75"
+    },
+    {
+      "id": 9,
+      "title": "Level 100",
+      "description": "Reach Level 100.",
+      "points": 30,
+      "type": "progression",
+      "event": "level_100"
+    },
+    {
+      "id": 10,
+      "title": "Level 150",
+      "description": "Reach Level 150.",
+      "points": 40,
+      "type": "progression",
+      "event": "level_150"
+    },
+    {
+      "id": 11,
+      "title": "Maximum Pou (Lv. 270)",
+      "description": "Reach Level 270.",
+      "points": 50,
+      "type": "win",
+      "event": "level_max"
+    },
+    {
+      "id": 12,
+      "title": "First Bite",
+      "description": "Feed Pou for the first time.",
+      "points": 5,
+      "type": "progression",
+      "event": "eat_1"
+    },
+    {
+      "id": 13,
+      "title": "Gourmet (50)",
+      "description": "Feed Pou 50 times.",
+      "points": 5,
+      "event": "eat_50"
+    },
+    {
+      "id": 14,
+      "title": "Gourmet (100)",
+      "description": "Feed Pou 100 times.",
+      "points": 10,
+      "event": "eat_100"
+    },
+    {
+      "id": 15,
+      "title": "Gourmet (250)",
+      "description": "Feed Pou 250 times.",
+      "points": 10,
+      "event": "eat_250"
+    },
+    {
+      "id": 16,
+      "title": "Gourmet (500)",
+      "description": "Feed Pou 500 times.",
+      "points": 15,
+      "event": "eat_500"
+    },
+    {
+      "id": 17,
+      "title": "Gourmet (1000)",
+      "description": "Feed Pou 1000 times.",
+      "points": 20,
+      "event": "eat_1000"
+    },
+    {
+      "id": 18,
+      "title": "Gourmet (5000)",
+      "description": "Feed Pou 5000 times.",
+      "points": 25,
+      "event": "eat_5000"
+    },
+    {
+      "id": 19,
+      "title": "Squeaky Clean",
+      "description": "Clean Pou for the first time.",
+      "points": 5,
+      "type": "progression",
+      "event": "clean_1"
+    },
+    {
+      "id": 20,
+      "title": "Bubble Master (10)",
+      "description": "Clean Pou 10 times.",
+      "points": 5,
+      "event": "clean_10"
+    },
+    {
+      "id": 21,
+      "title": "Bubble Master (50)",
+      "description": "Clean Pou 50 times.",
+      "points": 10,
+      "event": "clean_50"
+    },
+    {
+      "id": 22,
+      "title": "Bubble Master (100)",
+      "description": "Clean Pou 100 times.",
+      "points": 10,
+      "event": "clean_100"
+    },
+    {
+      "id": 23,
+      "title": "Bubble Master (500)",
+      "description": "Clean Pou 500 times.",
+      "points": 15,
+      "event": "clean_500"
+    },
+    {
+      "id": 24,
+      "title": "Bubble Master (1000)",
+      "description": "Clean Pou 1000 times.",
+      "points": 20,
+      "event": "clean_1000"
+    },
+    {
+      "id": 25,
+      "title": "Bubble Master (5000)",
+      "description": "Clean Pou 5000 times.",
+      "points": 25,
+      "event": "clean_5000"
+    },
+    {
+      "id": 26,
+      "title": "First Aid",
+      "description": "Heal Pou for the first time.",
+      "points": 5,
+      "type": "progression",
+      "event": "heal_1"
+    },
+    {
+      "id": 27,
+      "title": "Pou Doctor (10)",
+      "description": "Heal Pou 10 times.",
+      "points": 5,
+      "event": "heal_10"
+    },
+    {
+      "id": 28,
+      "title": "Pou Doctor (50)",
+      "description": "Heal Pou 50 times.",
+      "points": 10,
+      "event": "heal_50"
+    },
+    {
+      "id": 29,
+      "title": "Pou Doctor (100)",
+      "description": "Heal Pou 100 times.",
+      "points": 10,
+      "event": "heal_100"
+    },
+    {
+      "id": 30,
+      "title": "Pou Doctor (500)",
+      "description": "Heal Pou 500 times.",
+      "points": 15,
+      "event": "heal_500"
+    },
+    {
+      "id": 31,
+      "title": "Pou Doctor (1000)",
+      "description": "Heal Pou 1000 times.",
+      "points": 20,
+      "event": "heal_1000"
+    },
+    {
+      "id": 32,
+      "title": "Pou Doctor (5000)",
+      "description": "Heal Pou 5000 times.",
+      "points": 25,
+      "event": "heal_5000"
+    },
+    {
+      "id": 33,
+      "title": "Recharged",
+      "description": "Energize Pou for the first time.",
+      "points": 5,
+      "type": "progression",
+      "event": "energize_1"
+    },
+    {
+      "id": 34,
+      "title": "Full Energy (10)",
+      "description": "Energize Pou 10 times.",
+      "points": 5,
+      "event": "energize_10"
+    },
+    {
+      "id": 35,
+      "title": "Full Energy (50)",
+      "description": "Energize Pou 50 times.",
+      "points": 10,
+      "event": "energize_50"
+    },
+    {
+      "id": 36,
+      "title": "Full Energy (100)",
+      "description": "Energize Pou 100 times.",
+      "points": 10,
+      "event": "energize_100"
+    },
+    {
+      "id": 37,
+      "title": "Full Energy (500)",
+      "description": "Energize Pou 500 times.",
+      "points": 15,
+      "event": "energize_500"
+    },
+    {
+      "id": 38,
+      "title": "Full Energy (1000)",
+      "description": "Energize Pou 1000 times.",
+      "points": 20,
+      "event": "energize_1000"
+    },
+    {
+      "id": 39,
+      "title": "Full Energy (5000)",
+      "description": "Energize Pou 5000 times.",
+      "points": 25,
+      "event": "energize_5000"
+    },
+    {
+      "id": 40,
+      "title": "Green Thumb",
+      "description": "Water the garden flowers for the first time.",
+      "points": 5,
+      "type": "progression",
+      "event": "flowers_1"
+    },
+    {
+      "id": 41,
+      "title": "Master Gardener (10)",
+      "description": "Water the garden flowers 10 times.",
+      "points": 5,
+      "event": "flowers_10"
+    },
+    {
+      "id": 42,
+      "title": "Master Gardener (50)",
+      "description": "Water the garden flowers 50 times.",
+      "points": 10,
+      "event": "flowers_50"
+    },
+    {
+      "id": 43,
+      "title": "Master Gardener (100)",
+      "description": "Water the garden flowers 100 times.",
+      "points": 10,
+      "event": "flowers_100"
+    },
+    {
+      "id": 44,
+      "title": "Master Gardener (500)",
+      "description": "Water the garden flowers 500 times.",
+      "points": 15,
+      "event": "flowers_500"
+    },
+    {
+      "id": 45,
+      "title": "Master Gardener (1000)",
+      "description": "Water the garden flowers 1000 times.",
+      "points": 20,
+      "event": "flowers_1000"
+    },
+    {
+      "id": 46,
+      "title": "Master Gardener (5000)",
+      "description": "Water the garden flowers 5000 times.",
+      "points": 25,
+      "event": "flowers_5000"
+    },
+    {
+      "id": 47,
+      "title": "Duty Calls",
+      "description": "Clean up Pou's poop for the first time.",
+      "points": 5,
+      "type": "progression",
+      "event": "clean_poop_1"
+    },
+    {
+      "id": 48,
+      "title": "Spotless Bathroom",
+      "description": "Clean up 25 poops.",
+      "points": 10,
+      "event": "clean_poop_25"
+    },
+    {
+      "id": 49,
+      "title": "Sanitation Hero",
+      "description": "Clean up 100 poops.",
+      "points": 20,
+      "event": "clean_poop_100"
+    },
+    {
+      "id": 50,
+      "title": "Best Friends",
+      "description": "Earn 50 coins by petting and tickling Pou.",
+      "points": 10,
+      "event": "pet_pou_50"
+    },
+    {
+      "id": 51,
+      "title": "Alchemist",
+      "description": "Use 25 potions from the Lab.",
+      "points": 15,
+      "event": "potion_master"
+    },
+    {
+      "id": 52,
+      "title": "Happy & Healthy",
+      "description": "Reach 100% in Food, Health, Fun, and Energy at the same time.",
+      "points": 10,
+      "event": "perfect_care"
+    },
+    {
+      "id": 53,
+      "title": "Every Food x1",
+      "description": "Eat each food once.",
+      "points": 10,
+      "event": "eat_all_1"
+    },
+    {
+      "id": 54,
+      "title": "Every Food x3",
+      "description": "Eat each food 3 times.",
+      "points": 15,
+      "event": "eat_all_3"
+    },
+    {
+      "id": 55,
+      "title": "Every Food x9",
+      "description": "Eat each food 9 times.",
+      "points": 25,
+      "event": "eat_all_9"
+    },
+    {
+      "id": 56,
+      "title": "Fruits x1",
+      "description": "Eat each kind of Fruits once.",
+      "points": 10,
+      "event": "food_fruits_1"
+    },
+    {
+      "id": 57,
+      "title": "Fruits x3",
+      "description": "Eat each kind of Fruits 3 times.",
+      "points": 15,
+      "event": "food_fruits_3"
+    },
+    {
+      "id": 58,
+      "title": "Fruits x9",
+      "description": "Eat each kind of Fruits 9 times.",
+      "points": 25,
+      "event": "food_fruits_9"
+    },
+    {
+      "id": 59,
+      "title": "Vegetables x1",
+      "description": "Eat each kind of Vegetables once.",
+      "points": 10,
+      "event": "food_vegetables_1"
+    },
+    {
+      "id": 60,
+      "title": "Vegetables x3",
+      "description": "Eat each kind of Vegetables 3 times.",
+      "points": 15,
+      "event": "food_vegetables_3"
+    },
+    {
+      "id": 61,
+      "title": "Vegetables x9",
+      "description": "Eat each kind of Vegetables 9 times.",
+      "points": 25,
+      "event": "food_vegetables_9"
+    },
+    {
+      "id": 62,
+      "title": "Fast Food x1",
+      "description": "Eat each kind of Fast Food once.",
+      "points": 10,
+      "event": "food_fast_food_1"
+    },
+    {
+      "id": 63,
+      "title": "Fast Food x3",
+      "description": "Eat each kind of Fast Food 3 times.",
+      "points": 15,
+      "event": "food_fast_food_3"
+    },
+    {
+      "id": 64,
+      "title": "Fast Food x9",
+      "description": "Eat each kind of Fast Food 9 times.",
+      "points": 25,
+      "event": "food_fast_food_9"
+    },
+    {
+      "id": 65,
+      "title": "Sushi x1",
+      "description": "Eat each kind of Sushi once.",
+      "points": 10,
+      "event": "food_sushi_1"
+    },
+    {
+      "id": 66,
+      "title": "Sushi x3",
+      "description": "Eat each kind of Sushi 3 times.",
+      "points": 15,
+      "event": "food_sushi_3"
+    },
+    {
+      "id": 67,
+      "title": "Sushi x9",
+      "description": "Eat each kind of Sushi 9 times.",
+      "points": 25,
+      "event": "food_sushi_9"
+    },
+    {
+      "id": 68,
+      "title": "Seafood x1",
+      "description": "Eat each kind of Seafood once.",
+      "points": 10,
+      "event": "food_sea_food_1"
+    },
+    {
+      "id": 69,
+      "title": "Seafood x3",
+      "description": "Eat each kind of Seafood 3 times.",
+      "points": 15,
+      "event": "food_sea_food_3"
+    },
+    {
+      "id": 70,
+      "title": "Seafood x9",
+      "description": "Eat each kind of Seafood 9 times.",
+      "points": 25,
+      "event": "food_sea_food_9"
+    },
+    {
+      "id": 71,
+      "title": "Drinks x1",
+      "description": "Drink each kind of Drinks once.",
+      "points": 10,
+      "event": "food_drinks_1"
+    },
+    {
+      "id": 72,
+      "title": "Drinks x3",
+      "description": "Drink each kind of Drinks 3 times.",
+      "points": 15,
+      "event": "food_drinks_3"
+    },
+    {
+      "id": 73,
+      "title": "Drinks x9",
+      "description": "Drink each kind of Drinks 9 times.",
+      "points": 25,
+      "event": "food_drinks_9"
+    },
+    {
+      "id": 74,
+      "title": "Breakfast x1",
+      "description": "Eat each kind of Breakfast once.",
+      "points": 10,
+      "event": "food_breakfast_1"
+    },
+    {
+      "id": 75,
+      "title": "Breakfast x3",
+      "description": "Eat each kind of Breakfast 3 times.",
+      "points": 15,
+      "event": "food_breakfast_3"
+    },
+    {
+      "id": 76,
+      "title": "Breakfast x9",
+      "description": "Eat each kind of Breakfast 9 times.",
+      "points": 25,
+      "event": "food_breakfast_9"
+    },
+    {
+      "id": 77,
+      "title": "Candy x1",
+      "description": "Eat each kind of Candy once.",
+      "points": 10,
+      "event": "food_candy_1"
+    },
+    {
+      "id": 78,
+      "title": "Candy x3",
+      "description": "Eat each kind of Candy 3 times.",
+      "points": 15,
+      "event": "food_candy_3"
+    },
+    {
+      "id": 79,
+      "title": "Candy x9",
+      "description": "Eat each kind of Candy 9 times.",
+      "points": 25,
+      "event": "food_candy_9"
+    },
+    {
+      "id": 80,
+      "title": "Desserts x1",
+      "description": "Eat each kind of Desserts once.",
+      "points": 10,
+      "event": "food_desserts_1"
+    },
+    {
+      "id": 81,
+      "title": "Desserts x3",
+      "description": "Eat each kind of Desserts 3 times.",
+      "points": 15,
+      "event": "food_desserts_3"
+    },
+    {
+      "id": 82,
+      "title": "Desserts x9",
+      "description": "Eat each kind of Desserts 9 times.",
+      "points": 25,
+      "event": "food_desserts_9"
+    },
+    {
+      "id": 83,
+      "title": "Snacks x1",
+      "description": "Eat each kind of Snacks once.",
+      "points": 10,
+      "event": "food_snacks_1"
+    },
+    {
+      "id": 84,
+      "title": "Snacks x3",
+      "description": "Eat each kind of Snacks 3 times.",
+      "points": 15,
+      "event": "food_snacks_3"
+    },
+    {
+      "id": 85,
+      "title": "Snacks x9",
+      "description": "Eat each kind of Snacks 9 times.",
+      "points": 25,
+      "event": "food_snacks_9"
+    },
+    {
+      "id": 86,
+      "title": "Soups x1",
+      "description": "Eat each kind of Soups once.",
+      "points": 10,
+      "event": "food_soups_1"
+    },
+    {
+      "id": 87,
+      "title": "Soups x3",
+      "description": "Eat each kind of Soups 3 times.",
+      "points": 15,
+      "event": "food_soups_3"
+    },
+    {
+      "id": 88,
+      "title": "Soups x9",
+      "description": "Eat each kind of Soups 9 times.",
+      "points": 25,
+      "event": "food_soups_9"
+    },
+    {
+      "id": 89,
+      "title": "Dressed to Impress",
+      "description": "Own your first Outfit.",
+      "points": 5,
+      "type": "progression",
+      "event": "first_outfit"
+    },
+    {
+      "id": 90,
+      "title": "Trendsetter",
+      "description": "Own 5 Outfits.",
+      "points": 10,
+      "event": "wardrobe_5"
+    },
+    {
+      "id": 91,
+      "title": "Fashion Icon",
+      "description": "Own 15 Outfits.",
+      "points": 25,
+      "event": "wardrobe_15"
+    },
+    {
+      "id": 92,
+      "title": "Hats Off",
+      "description": "Own your first Hat.",
+      "points": 5,
+      "event": "hat_collector_1"
+    },
+    {
+      "id": 93,
+      "title": "Mad Hatter",
+      "description": "Own 5 Hats.",
+      "points": 15,
+      "event": "hat_collector_5"
+    },
+    {
+      "id": 94,
+      "title": "Looking Sharp",
+      "description": "Own a pair of Glasses.",
+      "points": 5,
+      "event": "glasses_style"
+    },
+    {
+      "id": 95,
+      "title": "Fresh Kicks",
+      "description": "Own a pair of Shoes.",
+      "points": 5,
+      "event": "shoes_style"
+    },
+    {
+      "id": 96,
+      "title": "New Haircut",
+      "description": "Own a Wig.",
+      "points": 5,
+      "event": "wig_style"
+    },
+    {
+      "id": 97,
+      "title": "Masquerade",
+      "description": "Own a Mask.",
+      "points": 5,
+      "event": "mask_style"
+    },
+    {
+      "id": 98,
+      "title": "Fancy Collar",
+      "description": "Own a Necklace or Tie.",
+      "points": 5,
+      "event": "neckwear_style"
+    },
+    {
+      "id": 99,
+      "title": "Colorful Pou",
+      "description": "Own 3 Body Colors.",
+      "points": 10,
+      "event": "body_color_3"
+    },
+    {
+      "id": 100,
+      "title": "Bright Eyes",
+      "description": "Own 3 Eye Colors.",
+      "points": 10,
+      "event": "eye_color_3"
+    },
+    {
+      "id": 101,
+      "title": "Sticker Fan",
+      "description": "Own 3 Stickers.",
+      "points": 10,
+      "event": "sticker_collector"
+    },
+    {
+      "id": 102,
+      "title": "Ultimate Fashionista",
+      "description": "Own 25+ combined wardrobe items (outfits, hats, glasses, shoes, wigs, masks, neckwear).",
+      "points": 30,
+      "event": "full_fashionista"
+    },
+    {
+      "id": 103,
+      "title": "Furry Friend",
+      "description": "Adopt your first Pet outside.",
+      "points": 10,
+      "type": "progression",
+      "event": "first_pet"
+    },
+    {
+      "id": 104,
+      "title": "Pet Lover",
+      "description": "Own 3 different Pets.",
+      "points": 15,
+      "event": "pet_lover"
+    },
+    {
+      "id": 105,
+      "title": "Full Menagerie",
+      "description": "Own all 6 Pets (Hamster, Rabbit, Pig, Monkey, Cat, Dog).",
+      "points": 30,
+      "event": "all_pets"
+    },
+    {
+      "id": 106,
+      "title": "First Wheels",
+      "description": "Own a Car in the Garage.",
+      "points": 10,
+      "type": "progression",
+      "event": "first_car"
+    },
+    {
+      "id": 107,
+      "title": "Dream Garage",
+      "description": "Own all 4 Car models.",
+      "points": 25,
+      "event": "garage_collector"
+    },
+    {
+      "id": 108,
+      "title": "Skater Pou",
+      "description": "Own a Skateboard Deck in the Garage.",
+      "points": 10,
+      "event": "first_skateboard"
+    },
+    {
+      "id": 109,
+      "title": "Interior Designer",
+      "description": "Own 5 Wallpapers.",
+      "points": 10,
+      "event": "home_decorator_5"
+    },
+    {
+      "id": 110,
+      "title": "Home Makeover",
+      "description": "Own 15 Wallpapers.",
+      "points": 20,
+      "event": "home_decorator_15"
+    },
+    {
+      "id": 111,
+      "title": "World Traveler",
+      "description": "Own 3 Outside Scenes.",
+      "points": 15,
+      "event": "outside_scenes_3"
+    },
+    {
+      "id": 112,
+      "title": "Sports Fan",
+      "description": "Own 3 Balls.",
+      "points": 10,
+      "event": "ball_collector"
+    },
+    {
+      "id": 113,
+      "title": "Pocket Change",
+      "description": "Hold 1,000 coins at once.",
+      "points": 5,
+      "type": "progression",
+      "event": "coins_1k"
+    },
+    {
+      "id": 114,
+      "title": "Pou Banker",
+      "description": "Hold 10,000 coins at once.",
+      "points": 15,
+      "event": "coins_10k"
+    },
+    {
+      "id": 115,
+      "title": "Treasure Hoarder",
+      "description": "Hold 50,000 coins at once.",
+      "points": 25,
+      "event": "coins_50k"
+    },
+    {
+      "id": 116,
+      "title": "Pou Tycoon",
+      "description": "Hold 100,000 coins at once.",
+      "points": 40,
+      "event": "coins_100k"
+    },
+    {
+      "id": 117,
+      "title": "Shopping Spree",
+      "description": "Spend 5,000 coins in the Shop.",
+      "points": 15,
+      "event": "big_spender_5k"
+    },
+    {
+      "id": 118,
+      "title": "Arcade Pro",
+      "description": "Earn 5,000 total coins from Minigames.",
+      "points": 20,
+      "event": "minigame_earner_5k"
+    },
+    {
+      "id": 119,
+      "title": "Food Drop I",
+      "description": "Eat 50 foods in Food Drop.",
+      "points": 5,
+      "event": "game_food_drop_50"
+    },
+    {
+      "id": 120,
+      "title": "Food Drop II",
+      "description": "Eat 100 foods in Food Drop.",
+      "points": 10,
+      "event": "game_food_drop_100"
+    },
+    {
+      "id": 121,
+      "title": "Food Drop III",
+      "description": "Eat 250 foods in Food Drop.",
+      "points": 15,
+      "event": "game_food_drop_250"
+    },
+    {
+      "id": 122,
+      "title": "Food Drop IV",
+      "description": "Eat 500 foods in Food Drop.",
+      "points": 20,
+      "event": "game_food_drop_500"
+    },
+    {
+      "id": 123,
+      "title": "Food Drop V",
+      "description": "Eat 1000 foods in Food Drop.",
+      "points": 25,
+      "event": "game_food_drop_1000"
+    },
+    {
+      "id": 124,
+      "title": "Sky Jump I",
+      "description": "Reach 50 meters in Sky Jump.",
+      "points": 5,
+      "event": "game_sky_jump_50"
+    },
+    {
+      "id": 125,
+      "title": "Sky Jump II",
+      "description": "Reach 100 meters in Sky Jump.",
+      "points": 10,
+      "event": "game_sky_jump_100"
+    },
+    {
+      "id": 126,
+      "title": "Sky Jump III",
+      "description": "Reach 250 meters in Sky Jump.",
+      "points": 15,
+      "event": "game_sky_jump_250"
+    },
+    {
+      "id": 127,
+      "title": "Sky Jump IV",
+      "description": "Reach 500 meters in Sky Jump.",
+      "points": 20,
+      "event": "game_sky_jump_500"
+    },
+    {
+      "id": 128,
+      "title": "Sky Jump V",
+      "description": "Reach 1000 meters in Sky Jump.",
+      "points": 25,
+      "event": "game_sky_jump_1000"
+    },
+    {
+      "id": 129,
+      "title": "Sky Jump VI",
+      "description": "Reach 2000 meters in Sky Jump.",
+      "points": 35,
+      "event": "game_sky_jump_2000"
+    },
+    {
+      "id": 130,
+      "title": "Color Match I",
+      "description": "Score 150 points in Color Match.",
+      "points": 5,
+      "event": "game_color_match_150"
+    },
+    {
+      "id": 131,
+      "title": "Color Match II",
+      "description": "Score 450 points in Color Match.",
+      "points": 10,
+      "event": "game_color_match_450"
+    },
+    {
+      "id": 132,
+      "title": "Color Match III",
+      "description": "Score 750 points in Color Match.",
+      "points": 15,
+      "event": "game_color_match_750"
+    },
+    {
+      "id": 133,
+      "title": "Color Match IV",
+      "description": "Score 1500 points in Color Match.",
+      "points": 20,
+      "event": "game_color_match_1500"
+    },
+    {
+      "id": 134,
+      "title": "Color Match V",
+      "description": "Score 3000 points in Color Match.",
+      "points": 25,
+      "event": "game_color_match_3000"
+    },
+    {
+      "id": 135,
+      "title": "Free Fall I",
+      "description": "Avoid 50 clouds in Free Fall.",
+      "points": 5,
+      "event": "game_free_fall_50"
+    },
+    {
+      "id": 136,
+      "title": "Free Fall II",
+      "description": "Avoid 100 clouds in Free Fall.",
+      "points": 10,
+      "event": "game_free_fall_100"
+    },
+    {
+      "id": 137,
+      "title": "Free Fall III",
+      "description": "Avoid 250 clouds in Free Fall.",
+      "points": 15,
+      "event": "game_free_fall_250"
+    },
+    {
+      "id": 138,
+      "title": "Free Fall IV",
+      "description": "Avoid 500 clouds in Free Fall.",
+      "points": 20,
+      "event": "game_free_fall_500"
+    },
+    {
+      "id": 139,
+      "title": "Free Fall V",
+      "description": "Avoid 1000 clouds in Free Fall.",
+      "points": 25,
+      "event": "game_free_fall_1000"
+    },
+    {
+      "id": 140,
+      "title": "Sad Tap I",
+      "description": "Tap 25 sad Pous in Sad Tap.",
+      "points": 5,
+      "event": "game_sad_tap_25"
+    },
+    {
+      "id": 141,
+      "title": "Sad Tap II",
+      "description": "Tap 50 sad Pous in Sad Tap.",
+      "points": 10,
+      "event": "game_sad_tap_50"
+    },
+    {
+      "id": 142,
+      "title": "Sad Tap III",
+      "description": "Tap 100 sad Pous in Sad Tap.",
+      "points": 15,
+      "event": "game_sad_tap_100"
+    },
+    {
+      "id": 143,
+      "title": "Sad Tap IV",
+      "description": "Tap 250 sad Pous in Sad Tap.",
+      "points": 20,
+      "event": "game_sad_tap_250"
+    },
+    {
+      "id": 144,
+      "title": "Sad Tap V",
+      "description": "Tap 500 sad Pous in Sad Tap.",
+      "points": 25,
+      "event": "game_sad_tap_500"
+    },
+    {
+      "id": 145,
+      "title": "Pou Sounds I",
+      "description": "Win 10 rounds in Pou Sounds.",
+      "points": 5,
+      "event": "game_pou_sounds_10"
+    },
+    {
+      "id": 146,
+      "title": "Pou Sounds II",
+      "description": "Win 20 rounds in Pou Sounds.",
+      "points": 10,
+      "event": "game_pou_sounds_20"
+    },
+    {
+      "id": 147,
+      "title": "Pou Sounds III",
+      "description": "Win 30 rounds in Pou Sounds.",
+      "points": 15,
+      "event": "game_pou_sounds_30"
+    },
+    {
+      "id": 148,
+      "title": "Pou Sounds IV",
+      "description": "Win 40 rounds in Pou Sounds.",
+      "points": 20,
+      "event": "game_pou_sounds_40"
+    },
+    {
+      "id": 149,
+      "title": "Pou Sounds V",
+      "description": "Win 50 rounds in Pou Sounds.",
+      "points": 25,
+      "event": "game_pou_sounds_50"
+    },
+    {
+      "id": 150,
+      "title": "Pou Popper I",
+      "description": "Score 500 points in Pou Popper.",
+      "points": 5,
+      "event": "game_pou_popper_500"
+    },
+    {
+      "id": 151,
+      "title": "Pou Popper II",
+      "description": "Score 1000 points in Pou Popper.",
+      "points": 10,
+      "event": "game_pou_popper_1000"
+    },
+    {
+      "id": 152,
+      "title": "Pou Popper III",
+      "description": "Score 1500 points in Pou Popper.",
+      "points": 15,
+      "event": "game_pou_popper_1500"
+    },
+    {
+      "id": 153,
+      "title": "Pou Popper IV",
+      "description": "Score 2500 points in Pou Popper.",
+      "points": 20,
+      "event": "game_pou_popper_2500"
+    },
+    {
+      "id": 154,
+      "title": "Pou Popper V",
+      "description": "Score 5000 points in Pou Popper.",
+      "points": 25,
+      "event": "game_pou_popper_5000"
+    },
+    {
+      "id": 155,
+      "title": "Find Pou I",
+      "description": "Find Pou 10 times in Find Pou.",
+      "points": 5,
+      "event": "game_find_pou_10"
+    },
+    {
+      "id": 156,
+      "title": "Find Pou II",
+      "description": "Find Pou 20 times in Find Pou.",
+      "points": 10,
+      "event": "game_find_pou_20"
+    },
+    {
+      "id": 157,
+      "title": "Find Pou III",
+      "description": "Find Pou 30 times in Find Pou.",
+      "points": 15,
+      "event": "game_find_pou_30"
+    },
+    {
+      "id": 158,
+      "title": "Find Pou IV",
+      "description": "Find Pou 40 times in Find Pou.",
+      "points": 20,
+      "event": "game_find_pou_40"
+    },
+    {
+      "id": 159,
+      "title": "Find Pou V",
+      "description": "Find Pou 50 times in Find Pou.",
+      "points": 25,
+      "event": "game_find_pou_50"
+    },
+    {
+      "id": 160,
+      "title": "Match Tap I",
+      "description": "Score 500 points in Match Tap.",
+      "points": 5,
+      "event": "game_match_tap_500"
+    },
+    {
+      "id": 161,
+      "title": "Match Tap II",
+      "description": "Score 1000 points in Match Tap.",
+      "points": 10,
+      "event": "game_match_tap_1000"
+    },
+    {
+      "id": 162,
+      "title": "Match Tap III",
+      "description": "Score 1500 points in Match Tap.",
+      "points": 15,
+      "event": "game_match_tap_1500"
+    },
+    {
+      "id": 163,
+      "title": "Match Tap IV",
+      "description": "Score 2000 points in Match Tap.",
+      "points": 20,
+      "event": "game_match_tap_2000"
+    },
+    {
+      "id": 164,
+      "title": "Match Tap V",
+      "description": "Score 2500 points in Match Tap.",
+      "points": 25,
+      "event": "game_match_tap_2500"
+    },
+    {
+      "id": 165,
+      "title": "Color Tap I",
+      "description": "Score 75 points in Color Tap.",
+      "points": 5,
+      "event": "game_color_tap_75"
+    },
+    {
+      "id": 166,
+      "title": "Color Tap II",
+      "description": "Score 150 points in Color Tap.",
+      "points": 10,
+      "event": "game_color_tap_150"
+    },
+    {
+      "id": 167,
+      "title": "Color Tap III",
+      "description": "Score 250 points in Color Tap.",
+      "points": 15,
+      "event": "game_color_tap_250"
+    },
+    {
+      "id": 168,
+      "title": "Color Tap IV",
+      "description": "Score 350 points in Color Tap.",
+      "points": 20,
+      "event": "game_color_tap_350"
+    },
+    {
+      "id": 169,
+      "title": "Color Tap V",
+      "description": "Score 450 points in Color Tap.",
+      "points": 25,
+      "event": "game_color_tap_450"
+    },
+    {
+      "id": 170,
+      "title": "Memory I",
+      "description": "Score 1500 points in Memory.",
+      "points": 5,
+      "event": "game_memory_1500"
+    },
+    {
+      "id": 171,
+      "title": "Memory II",
+      "description": "Score 3000 points in Memory.",
+      "points": 10,
+      "event": "game_memory_3000"
+    },
+    {
+      "id": 172,
+      "title": "Memory III",
+      "description": "Score 4500 points in Memory.",
+      "points": 15,
+      "event": "game_memory_4500"
+    },
+    {
+      "id": 173,
+      "title": "Memory IV",
+      "description": "Score 6000 points in Memory.",
+      "points": 20,
+      "event": "game_memory_6000"
+    },
+    {
+      "id": 174,
+      "title": "Memory V",
+      "description": "Score 8000 points in Memory.",
+      "points": 25,
+      "event": "game_memory_8000"
+    },
+    {
+      "id": 175,
+      "title": "Connect I",
+      "description": "Win 20 rounds in Connect.",
+      "points": 5,
+      "event": "game_connect_20"
+    },
+    {
+      "id": 176,
+      "title": "Connect II",
+      "description": "Win 40 rounds in Connect.",
+      "points": 10,
+      "event": "game_connect_40"
+    },
+    {
+      "id": 177,
+      "title": "Connect III",
+      "description": "Win 60 rounds in Connect.",
+      "points": 15,
+      "event": "game_connect_60"
+    },
+    {
+      "id": 178,
+      "title": "Connect IV",
+      "description": "Win 80 rounds in Connect.",
+      "points": 20,
+      "event": "game_connect_80"
+    },
+    {
+      "id": 179,
+      "title": "Connect V",
+      "description": "Win 100 rounds in Connect.",
+      "points": 25,
+      "event": "game_connect_100"
+    },
+    {
+      "id": 180,
+      "title": "Goal I",
+      "description": "Score 10 consecutive goals in Goal.",
+      "points": 5,
+      "event": "game_goal_10"
+    },
+    {
+      "id": 181,
+      "title": "Goal II",
+      "description": "Score 20 consecutive goals in Goal.",
+      "points": 10,
+      "event": "game_goal_20"
+    },
+    {
+      "id": 182,
+      "title": "Goal III",
+      "description": "Score 30 consecutive goals in Goal.",
+      "points": 15,
+      "event": "game_goal_30"
+    },
+    {
+      "id": 183,
+      "title": "Goal IV",
+      "description": "Score 40 consecutive goals in Goal.",
+      "points": 20,
+      "event": "game_goal_40"
+    },
+    {
+      "id": 184,
+      "title": "Goal V",
+      "description": "Score 50 consecutive goals in Goal.",
+      "points": 25,
+      "event": "game_goal_50"
+    },
+    {
+      "id": 185,
+      "title": "Cloud Pass I",
+      "description": "Reach 100 meters in Cloud Pass.",
+      "points": 5,
+      "event": "game_cloud_pass_100"
+    },
+    {
+      "id": 186,
+      "title": "Cloud Pass II",
+      "description": "Reach 200 meters in Cloud Pass.",
+      "points": 10,
+      "event": "game_cloud_pass_200"
+    },
+    {
+      "id": 187,
+      "title": "Cloud Pass III",
+      "description": "Reach 300 meters in Cloud Pass.",
+      "points": 15,
+      "event": "game_cloud_pass_300"
+    },
+    {
+      "id": 188,
+      "title": "Cloud Pass IV",
+      "description": "Reach 500 meters in Cloud Pass.",
+      "points": 20,
+      "event": "game_cloud_pass_500"
+    },
+    {
+      "id": 189,
+      "title": "Cloud Pass V",
+      "description": "Reach 1000 meters in Cloud Pass.",
+      "points": 25,
+      "event": "game_cloud_pass_1000"
+    },
+    {
+      "id": 190,
+      "title": "Cliff Jump I",
+      "description": "Reach 200 meters in Cliff Jump.",
+      "points": 5,
+      "event": "game_cliff_jump_200"
+    },
+    {
+      "id": 191,
+      "title": "Cliff Jump II",
+      "description": "Reach 400 meters in Cliff Jump.",
+      "points": 10,
+      "event": "game_cliff_jump_400"
+    },
+    {
+      "id": 192,
+      "title": "Cliff Jump III",
+      "description": "Reach 600 meters in Cliff Jump.",
+      "points": 15,
+      "event": "game_cliff_jump_600"
+    },
+    {
+      "id": 193,
+      "title": "Cliff Jump IV",
+      "description": "Reach 800 meters in Cliff Jump.",
+      "points": 20,
+      "event": "game_cliff_jump_800"
+    },
+    {
+      "id": 194,
+      "title": "Cliff Jump V",
+      "description": "Reach 1000 meters in Cliff Jump.",
+      "points": 25,
+      "event": "game_cliff_jump_1000"
+    },
+    {
+      "id": 195,
+      "title": "Pool I",
+      "description": "Win 10 consecutive shots in Pool.",
+      "points": 5,
+      "event": "game_pool_10"
+    },
+    {
+      "id": 196,
+      "title": "Pool II",
+      "description": "Win 20 consecutive shots in Pool.",
+      "points": 10,
+      "event": "game_pool_20"
+    },
+    {
+      "id": 197,
+      "title": "Pool III",
+      "description": "Win 30 consecutive shots in Pool.",
+      "points": 15,
+      "event": "game_pool_30"
+    },
+    {
+      "id": 198,
+      "title": "Pool IV",
+      "description": "Win 40 consecutive shots in Pool.",
+      "points": 20,
+      "event": "game_pool_40"
+    },
+    {
+      "id": 199,
+      "title": "Pool V",
+      "description": "Win 50 consecutive shots in Pool.",
+      "points": 25,
+      "event": "game_pool_50"
+    },
+    {
+      "id": 200,
+      "title": "Water Hop I",
+      "description": "Reach 100 meters in Water Hop.",
+      "points": 5,
+      "event": "game_water_hop_100"
+    },
+    {
+      "id": 201,
+      "title": "Water Hop II",
+      "description": "Reach 200 meters in Water Hop.",
+      "points": 10,
+      "event": "game_water_hop_200"
+    },
+    {
+      "id": 202,
+      "title": "Water Hop III",
+      "description": "Reach 300 meters in Water Hop.",
+      "points": 15,
+      "event": "game_water_hop_300"
+    },
+    {
+      "id": 203,
+      "title": "Water Hop IV",
+      "description": "Reach 400 meters in Water Hop.",
+      "points": 20,
+      "event": "game_water_hop_400"
+    },
+    {
+      "id": 204,
+      "title": "Water Hop V",
+      "description": "Reach 500 meters in Water Hop.",
+      "points": 25,
+      "event": "game_water_hop_500"
+    },
+    {
+      "id": 205,
+      "title": "Sky Hop I",
+      "description": "Reach 100 meters in Sky Hop.",
+      "points": 5,
+      "event": "game_sky_hop_100"
+    },
+    {
+      "id": 206,
+      "title": "Sky Hop II",
+      "description": "Reach 200 meters in Sky Hop.",
+      "points": 10,
+      "event": "game_sky_hop_200"
+    },
+    {
+      "id": 207,
+      "title": "Sky Hop III",
+      "description": "Reach 300 meters in Sky Hop.",
+      "points": 15,
+      "event": "game_sky_hop_300"
+    },
+    {
+      "id": 208,
+      "title": "Sky Hop IV",
+      "description": "Reach 400 meters in Sky Hop.",
+      "points": 20,
+      "event": "game_sky_hop_400"
+    },
+    {
+      "id": 209,
+      "title": "Sky Hop V",
+      "description": "Reach 500 meters in Sky Hop.",
+      "points": 25,
+      "event": "game_sky_hop_500"
+    },
+    {
+      "id": 210,
+      "title": "Hill Drive I",
+      "description": "Reach 75 meters in Hill Drive.",
+      "points": 5,
+      "event": "game_hill_drive_75"
+    },
+    {
+      "id": 211,
+      "title": "Hill Drive II",
+      "description": "Reach 150 meters in Hill Drive.",
+      "points": 10,
+      "event": "game_hill_drive_150"
+    },
+    {
+      "id": 212,
+      "title": "Hill Drive III",
+      "description": "Reach 250 meters in Hill Drive.",
+      "points": 15,
+      "event": "game_hill_drive_250"
+    },
+    {
+      "id": 213,
+      "title": "Hill Drive IV",
+      "description": "Reach 350 meters in Hill Drive.",
+      "points": 20,
+      "event": "game_hill_drive_350"
+    },
+    {
+      "id": 214,
+      "title": "Hill Drive V",
+      "description": "Reach 450 meters in Hill Drive.",
+      "points": 25,
+      "event": "game_hill_drive_450"
+    },
+    {
+      "id": 215,
+      "title": "Cliff Dash I",
+      "description": "Reach 200 meters in Cliff Dash.",
+      "points": 5,
+      "event": "game_cliff_dash_200"
+    },
+    {
+      "id": 216,
+      "title": "Cliff Dash II",
+      "description": "Reach 400 meters in Cliff Dash.",
+      "points": 10,
+      "event": "game_cliff_dash_400"
+    },
+    {
+      "id": 217,
+      "title": "Cliff Dash III",
+      "description": "Reach 600 meters in Cliff Dash.",
+      "points": 15,
+      "event": "game_cliff_dash_600"
+    },
+    {
+      "id": 218,
+      "title": "Cliff Dash IV",
+      "description": "Reach 800 meters in Cliff Dash.",
+      "points": 20,
+      "event": "game_cliff_dash_800"
+    },
+    {
+      "id": 219,
+      "title": "Cliff Dash V",
+      "description": "Reach 1000 meters in Cliff Dash.",
+      "points": 25,
+      "event": "game_cliff_dash_1000"
+    },
+    {
+      "id": 220,
+      "title": "Word Find I",
+      "description": "Find 20 words in Word Find.",
+      "points": 5,
+      "event": "game_word_find_20"
+    },
+    {
+      "id": 221,
+      "title": "Word Find II",
+      "description": "Find 40 words in Word Find.",
+      "points": 10,
+      "event": "game_word_find_40"
+    },
+    {
+      "id": 222,
+      "title": "Word Find III",
+      "description": "Find 60 words in Word Find.",
+      "points": 15,
+      "event": "game_word_find_60"
+    },
+    {
+      "id": 223,
+      "title": "Word Find IV",
+      "description": "Find 80 words in Word Find.",
+      "points": 20,
+      "event": "game_word_find_80"
+    },
+    {
+      "id": 224,
+      "title": "Word Find V",
+      "description": "Find 100 words in Word Find.",
+      "points": 25,
+      "event": "game_word_find_100"
+    },
+    {
+      "id": 225,
+      "title": "Pet Walk I",
+      "description": "Clear 100 obstacles in Pet Walk.",
+      "points": 5,
+      "event": "game_pet_walk_100"
+    },
+    {
+      "id": 226,
+      "title": "Pet Walk II",
+      "description": "Clear 200 obstacles in Pet Walk.",
+      "points": 10,
+      "event": "game_pet_walk_200"
+    },
+    {
+      "id": 227,
+      "title": "Pet Walk III",
+      "description": "Clear 300 obstacles in Pet Walk.",
+      "points": 15,
+      "event": "game_pet_walk_300"
+    },
+    {
+      "id": 228,
+      "title": "Pet Walk IV",
+      "description": "Clear 400 obstacles in Pet Walk.",
+      "points": 20,
+      "event": "game_pet_walk_400"
+    },
+    {
+      "id": 229,
+      "title": "Pet Walk V",
+      "description": "Clear 500 obstacles in Pet Walk.",
+      "points": 25,
+      "event": "game_pet_walk_500"
+    },
+    {
+      "id": 230,
+      "title": "Jet Pou I",
+      "description": "Score 30 points in Jet Pou.",
+      "points": 5,
+      "event": "game_jet_pou_30"
+    },
+    {
+      "id": 231,
+      "title": "Jet Pou II",
+      "description": "Score 60 points in Jet Pou.",
+      "points": 10,
+      "event": "game_jet_pou_60"
+    },
+    {
+      "id": 232,
+      "title": "Jet Pou III",
+      "description": "Score 90 points in Jet Pou.",
+      "points": 15,
+      "event": "game_jet_pou_90"
+    },
+    {
+      "id": 233,
+      "title": "Jet Pou IV",
+      "description": "Score 120 points in Jet Pou.",
+      "points": 20,
+      "event": "game_jet_pou_120"
+    },
+    {
+      "id": 234,
+      "title": "Jet Pou V",
+      "description": "Score 150 points in Jet Pou.",
+      "points": 25,
+      "event": "game_jet_pou_150"
+    },
+    {
+      "id": 235,
+      "title": "Hoops I",
+      "description": "Score 40 points in Hoops.",
+      "points": 5,
+      "event": "game_hoops_40"
+    },
+    {
+      "id": 236,
+      "title": "Hoops II",
+      "description": "Score 80 points in Hoops.",
+      "points": 10,
+      "event": "game_hoops_80"
+    },
+    {
+      "id": 237,
+      "title": "Hoops III",
+      "description": "Score 120 points in Hoops.",
+      "points": 15,
+      "event": "game_hoops_120"
+    },
+    {
+      "id": 238,
+      "title": "Hoops IV",
+      "description": "Score 160 points in Hoops.",
+      "points": 20,
+      "event": "game_hoops_160"
+    },
+    {
+      "id": 239,
+      "title": "Hoops V",
+      "description": "Score 200 points in Hoops.",
+      "points": 25,
+      "event": "game_hoops_200"
+    },
+    {
+      "id": 240,
+      "title": "Tumble I",
+      "description": "Score 50 points in Tumble.",
+      "points": 5,
+      "event": "game_tumble_50"
+    },
+    {
+      "id": 241,
+      "title": "Tumble II",
+      "description": "Score 100 points in Tumble.",
+      "points": 10,
+      "event": "game_tumble_100"
+    },
+    {
+      "id": 242,
+      "title": "Tumble III",
+      "description": "Score 150 points in Tumble.",
+      "points": 15,
+      "event": "game_tumble_150"
+    },
+    {
+      "id": 243,
+      "title": "Tumble IV",
+      "description": "Score 200 points in Tumble.",
+      "points": 20,
+      "event": "game_tumble_200"
+    },
+    {
+      "id": 244,
+      "title": "Tumble V",
+      "description": "Score 250 points in Tumble.",
+      "points": 25,
+      "event": "game_tumble_250"
+    },
+    {
+      "id": 245,
+      "title": "Star Popper I",
+      "description": "Score 600 points in Star Popper.",
+      "points": 5,
+      "event": "game_star_popper_600"
+    },
+    {
+      "id": 246,
+      "title": "Star Popper II",
+      "description": "Score 1200 points in Star Popper.",
+      "points": 10,
+      "event": "game_star_popper_1200"
+    },
+    {
+      "id": 247,
+      "title": "Star Popper III",
+      "description": "Score 2200 points in Star Popper.",
+      "points": 15,
+      "event": "game_star_popper_2200"
+    },
+    {
+      "id": 248,
+      "title": "Star Popper IV",
+      "description": "Score 3600 points in Star Popper.",
+      "points": 20,
+      "event": "game_star_popper_3600"
+    },
+    {
+      "id": 249,
+      "title": "Star Popper V",
+      "description": "Score 7200 points in Star Popper.",
+      "points": 25,
+      "event": "game_star_popper_7200"
+    },
+    {
+      "id": 250,
+      "title": "Food Swap I",
+      "description": "Score 25 points in Food Swap.",
+      "points": 5,
+      "event": "game_food_swap_25"
+    },
+    {
+      "id": 251,
+      "title": "Food Swap II",
+      "description": "Score 50 points in Food Swap.",
+      "points": 10,
+      "event": "game_food_swap_50"
+    },
+    {
+      "id": 252,
+      "title": "Food Swap III",
+      "description": "Score 75 points in Food Swap.",
+      "points": 15,
+      "event": "game_food_swap_75"
+    },
+    {
+      "id": 253,
+      "title": "Food Swap IV",
+      "description": "Score 100 points in Food Swap.",
+      "points": 20,
+      "event": "game_food_swap_100"
+    },
+    {
+      "id": 254,
+      "title": "Food Swap V",
+      "description": "Score 125 points in Food Swap.",
+      "points": 25,
+      "event": "game_food_swap_125"
+    },
+    {
+      "id": 255,
+      "title": "Connect 2 I",
+      "description": "Score 200 points in Connect 2.",
+      "points": 5,
+      "event": "game_connect_2_200"
+    },
+    {
+      "id": 256,
+      "title": "Connect 2 II",
+      "description": "Score 400 points in Connect 2.",
+      "points": 10,
+      "event": "game_connect_2_400"
+    },
+    {
+      "id": 257,
+      "title": "Connect 2 III",
+      "description": "Score 600 points in Connect 2.",
+      "points": 15,
+      "event": "game_connect_2_600"
+    },
+    {
+      "id": 258,
+      "title": "Connect 2 IV",
+      "description": "Score 800 points in Connect 2.",
+      "points": 20,
+      "event": "game_connect_2_800"
+    },
+    {
+      "id": 259,
+      "title": "Connect 2 V",
+      "description": "Score 1000 points in Connect 2.",
+      "points": 25,
+      "event": "game_connect_2_1000"
+    },
+    {
+      "id": 260,
+      "title": "Sudoku Apprentice",
+      "description": "Complete a Sudoku puzzle on Easy.",
+      "points": 10,
+      "event": "sudoku_easy"
+    },
+    {
+      "id": 261,
+      "title": "Sudoku Tactician",
+      "description": "Complete a Sudoku puzzle on Medium.",
+      "points": 15,
+      "event": "sudoku_medium"
+    },
+    {
+      "id": 262,
+      "title": "Sudoku Grandmaster",
+      "description": "Complete a Sudoku puzzle on Hard.",
+      "points": 25,
+      "event": "sudoku_hard"
+    },
+    {
+      "id": 263,
+      "title": "Beach Day",
+      "description": "Play a match of Beach Volley.",
+      "points": 5,
+      "event": "beach_volley_play"
+    },
+    {
+      "id": 264,
+      "title": "Volley Veteran",
+      "description": "Play 10 matches of Beach Volley.",
+      "points": 15,
+      "event": "beach_volley_vet"
+    },
+    {
+      "id": 265,
+      "title": "Three in a Row",
+      "description": "Win a match of Tic Tac Pou.",
+      "points": 10,
+      "event": "tic_tac_pou_win"
+    },
+    {
+      "id": 266,
+      "title": "Connect Four!",
+      "description": "Win a match of Four Pous.",
+      "points": 10,
+      "event": "four_pous_win"
+    },
+    {
+      "id": 267,
+      "title": "Arcade Explorer",
+      "description": "Play 10 different Minigames.",
+      "points": 15,
+      "type": "progression",
+      "event": "arcade_explorer"
+    },
+    {
+      "id": 268,
+      "title": "Play Them All",
+      "description": "Play at least 28 different Minigames.",
+      "points": 35,
+      "event": "arcade_master"
+    },
+    {
+      "id": 269,
+      "title": "Trophy Hunter",
+      "description": "Unlock 50 built-in Pou achievements.",
+      "points": 25,
+      "event": "native_ach_50"
+    },
+    {
+      "id": 270,
+      "title": "Pou Completionist",
+      "description": "Unlock all 212 built-in Pou achievements.",
+      "points": 50,
+      "type": "win",
+      "bonus": true,
+      "event": "native_ach_all"
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 1,
+      "title": "Highest Pou Level",
+      "description": "Highest Pou level reached.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 2,
+      "title": "Sky Jump — Best Distance",
+      "description": "Best distance (meters) in Sky Jump.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 3,
+      "title": "Food Drop — High Score",
+      "description": "Most foods eaten in Food Drop.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 4,
+      "title": "Hill Drive — Best Distance",
+      "description": "Best distance (meters) in Hill Drive.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 5,
+      "title": "Cliff Dash — Best Distance",
+      "description": "Best distance (meters) in Cliff Dash.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 6,
+      "title": "Star Popper — High Score",
+      "description": "Highest score in Star Popper.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 7,
+      "title": "Color Match — High Score",
+      "description": "Highest score in Color Match.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 8,
+      "title": "Pet Walk — Most Obstacles",
+      "description": "Most obstacles cleared in Pet Walk.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 9,
+      "title": "Goal — Best Streak",
+      "description": "Most consecutive goals scored.",
+      "format": "value",
+      "lower_is_better": false
+    },
+    {
+      "id": 10,
+      "title": "Sudoku (Hard) — Fastest Time",
+      "description": "Fastest completion time in seconds on Hard Sudoku.",
+      "format": "value",
+      "lower_is_better": true
+    }
+  ]
+}
