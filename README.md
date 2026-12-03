@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Pou PC — Native Desktop Port</h1>
+<h1><img src="docs/images/icon.png" width="44" height="44" align="absmiddle" alt="Pou" />&nbsp; Pou PC — Native Desktop Port</h1>
 
 **Unofficial Native Desktop Port & Console Enhancement Layer (Windows • Linux)**  
 *Built on Java 21 + Dynamic DEX-to-JVM Recompilation + Hardware-Accelerated 2D Pipeline — Zero Android Emulator Required*
