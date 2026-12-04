@@ -111,7 +111,7 @@ Instead of running inside a heavy Android emulator, this port uses a **clean-roo
 | :--- | :--- |
 | **Mouse Left / Drag / Wheel** | Interact with Pou, feed, wash, play minigames, scroll lists |
 | **Right-Click / `ESC` / `Backspace`** | Android Back / Close overlay / Pause |
-| **`W` `A` `S` `D` or Arrow Keys** | Tilt (Accelerometer) in *Sky Jump*, *Free Fall*, *Tumble*, etc. |
+| **`W` `A` `S` `D` / Arrows / `Space`** | Smart per-minigame keyboard controls: **Beach Volley** (`A`/`D` move + `W`/`Space` jump simultaneously), **Cliff Jump / Cloud Pass** (`W`/`Space` jump & double-jump), **Cliff Dash** (`W`/`S` switch lanes), **Hill Drive** (`A`/`S` brake, `D`/`W`/`Space` gas), **Jet Pou** (`W`/`Space` thrust), **Sky/Water Hop** (`A`/`D` hop), **Pet Walk** (`W`/`D`/`S`), **Food Drop** (`A`/`D` drag), **Sky Jump / Free Fall / Tumble** (tilt) |
 | **`Z` / `X`** | Dual left/right pedals (*Hill Drive*, *Cliff Jump*) |
 | **`F1` / `F3` / `F10` / `F11`** | Controls Help / Toggle FPS OSD / Cycle Display Mode / Fullscreen |
 | **Gamepad D-Pad / Left Stick** | Snap-focus UI, Grid/Board move, Tilt, Aim, Drive |
@@ -146,7 +146,7 @@ Em vez de rodar em um emulador pesado de Android, este port utiliza um **Micro-R
   * **Windows (`XInput` + `WinMM`):** Compatível com Xbox Series/One/360, PlayStation DualShock 4 / DualSense (com ícones automáticos `× ○ □ △` ou `A B X Y`), Switch Pro, 8BitDo e controles USB/Bluetooth genéricos.
   * **Linux (`/dev/input/js*` + `sysfs`):** Driver nativo em Java puro para controles no Linux com detecção automática de Xbox (`xpad`) e DualShock/DualSense (`hid-playstation`).
   * **Foco Inteligente e Compras na Loja:** Pula direto entre sabonete, chuveiro, **cocôs no banheiro** (desviando da Loja), comida, bola, Game Over (*Jogar novamente*), popups de aviso, scroll real das listas e trava **direto no botão `COMPRAR`** dentro das lojas.
-  * **Todos os 28 Minigames + Quintal (`Outside`) adaptados ao Controle:** Inclui *Color Match* (deslize ao vivo de linha/coluna), *Food Swap*, *Connect / Connect 2 / Word Find* (segurar + traçar caminho), *Pet Walk* (3 direções no analógico), *Beach Volley* (multi-touch 2 dedos), *Star Popper / Pou Popper* (mira em 360°), *Hoops*, *Hill Drive* (pedais nos gatilhos), *Nuvem do Jardim* e *Mira de Gol/Piscina*.
+  * **Todos os 28 Minigames + Quintal (`Outside`) adaptados ao Controle e Teclado (`WASD` / Setas / `Espaço`):** Inclui *Beach Volley* (multi-touch 2 dedos: mover + pular juntos), *Cliff Jump* e *Cliff Dash* (Skate — pulo/pulo duplo em `W`/`Espaço` e troca de pistas em `W`/`S`), *Hill Drive* (`A`/`D`/`W`/`S`/gatilhos), *Pet Walk*, *Jet Pou*, *Cloud Pass*, *Sky/Water Hop*, *Food Drop*, *Color Match*, *Food Swap*, *Connect / Word Find*, *Star Popper / Pou Popper*, *Hoops*, *Nuvem do Jardim* e *Mira de Gol/Piscina*.
   * **Ocultação Automática do Mouse:** O ponteiro do mouse some após `2,5s` parado ou instantaneamente ao mexer no controle, voltando ao mover o mouse.
 * **Widescreen Nativo (`16:9` / `21:9`) e FPS Alto Desbloqueado (`F10` / `F11` / `F3`):**
   * Tela cheia/janela widescreen sem esticar o Pou (com correção de centralização no *Star Popper*), e taxa de quadros desbloqueada até o refresh do monitor (`60Hz–240Hz+`) com física desacoplada a `62,5 TPS` constantes.

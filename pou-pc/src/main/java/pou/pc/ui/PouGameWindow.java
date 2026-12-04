@@ -9,6 +9,7 @@ import pou.pc.input.ConsoleGamepadController;
 import pou.pc.input.GamepadListener;
 import pou.pc.input.GamepadManager;
 import pou.pc.input.GamepadState;
+import pou.pc.input.TwoPointerTouchBridge;
 import pou.pc.res.ArscTable;
 import pou.pc.runtime.FramePacer;
 import pou.pc.runtime.HighFpsClockHook;
@@ -51,6 +52,8 @@ import java.awt.Toolkit;
 import java.awt.Transparency;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
@@ -105,6 +108,8 @@ public final class PouGameWindow extends JFrame {
     private final PouAchievementManager achievementManager;
     private javax.swing.Timer cheatToggleTimer;
     private javax.swing.Timer achievementPollTimer;
+    private javax.swing.Timer keyboardTickTimer;
+    private long lastKeyboardTickNs = 0L;
 
     private boolean fullscreen = false;
     private volatile PouSettings.DisplayMode displayMode;
@@ -126,8 +131,9 @@ public final class PouGameWindow extends JFrame {
     private volatile double dpiScaleX = 1.0;
     private volatile double dpiScaleY = 1.0;
 
-    // Unified touch / pedal / tilt input state
+    // Unified touch / pedal / tilt / WASD input state
     private final Object inputLock = new Object();
+    private final TwoPointerTouchBridge pedalTouchBridge;
     private boolean mouseDown = false;
     private float mouseTouchX = 0f;
     private float mouseTouchY = 0f;
@@ -137,10 +143,15 @@ public final class PouGameWindow extends JFrame {
     private boolean gpRightPedal = false;
     private boolean effectiveLeftPedal = false;
     private boolean effectiveRightPedal = false;
-    private boolean tiltLeft = false;
-    private boolean tiltRight = false;
-    private boolean tiltUp = false;
-    private boolean tiltDown = false;
+    private boolean keyA = false;
+    private boolean keyLeft = false;
+    private boolean keyD = false;
+    private boolean keyRight = false;
+    private boolean keyW = false;
+    private boolean keyUp = false;
+    private boolean keyS = false;
+    private boolean keyDown = false;
+    private boolean keySpace = false;
 
     // Connected gamepad display info (persisted across menu bar locale rebuilds)
     private volatile String connectedControllerName = null;
@@ -177,6 +188,7 @@ public final class PouGameWindow extends JFrame {
                 this.displayMode == PouSettings.DisplayMode.CLASSIC_MOBILE_AUTO);
 
         this.gameCanvas = new ActiveGameCanvas();
+        this.pedalTouchBridge = new TwoPointerTouchBridge(session::dispatchMotionEvent);
         this.consoleController = new ConsoleGamepadController(
                 session,
                 (leftDown, rightDown) -> {
@@ -209,6 +221,7 @@ public final class PouGameWindow extends JFrame {
         wireInputHandlers();
         wireGamepadManager();
         startMouseIdleAutoHide();
+        startKeyboardTickTimer();
         startCheatToggleTimer();
         startAchievementPollTimer();
 
@@ -235,6 +248,11 @@ public final class PouGameWindow extends JFrame {
             public void windowDeiconified(WindowEvent e) {
                 // Apply real-time wall-clock progression if minimized for a while
                 session.catchUpRealtimeClockNow(120L);
+            }
+
+            @Override
+            public void windowDeactivated(WindowEvent e) {
+                releaseAllKeyboardState();
             }
         });
 
@@ -1021,8 +1039,17 @@ public final class PouGameWindow extends JFrame {
 
                 [Mouse & Teclado]
                 • Mouse (Clique, Arraste e Scroll): Alimentar, dar banho, jogar bolas e rolar menus
-                • Setas (← → ↑ ↓) ou WASD: Inclinar (Acelerômetro) em Sky Jump, Food Drop, etc.
-                • Teclas Z e X: Pedais / Toque duplo esquerdo (Z) e direito (X) — ideal para Hill Drive e Cliff Jump
+                • WASD / Setas (← → ↑ ↓) / Espaço — Controle inteligente automático por minigame:
+                  - Beach Volley: A/D ou ←/→ movem, W/↑/Espaço pula (funciona andando e pulando juntos!)
+                  - Cliff Jump (Skate) & Cloud Pass: W / ↑ / Espaço pula (segure para pular mais alto, aperte de novo no ar para pulo duplo)
+                  - Cliff Dash (Skate): W/↑ sobe faixa, S/↓ desce faixa
+                  - Hill Drive (Carro): A/S/←/↓/Z freia/ré, D/W/→/↑/Espaço/X acelera
+                  - Jet Pou: W / ↑ / Espaço ativa o jetpack
+                  - Sky Hop & Water Hop: A/S/←/↓ pulo curto, D/W/→/↑/Espaço pulo longo
+                  - Pet Walk: W/↑ nuvem, D/→ árvore, S/↓ formigueiro
+                  - Food Drop: A/D ou ←/→ move o Pou na horizontal
+                  - Sky Jump / Free Fall / Tumble: A/D ou ←/→ inclina (Acelerômetro)
+                • Teclas Z e X: Pedais / Toque duplo esquerdo (Z) e direito (X)
                 • ESC / Backspace / Botão Direito: Botão Voltar
                 • F11: Tela Cheia  |  F10: Alternar Widescreen / Retrato  |  F3: Mostrar FPS
 
@@ -1162,6 +1189,13 @@ public final class PouGameWindow extends JFrame {
             session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_UP, startX, startY + stepTotal));
         });
 
+        gameCanvas.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent e) {
+                releaseAllKeyboardState();
+            }
+        });
+
         gameCanvas.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
@@ -1171,28 +1205,58 @@ public final class PouGameWindow extends JFrame {
                     case KeyEvent.VK_F10 -> applyDisplayMode(displayMode.next());
                     case KeyEvent.VK_F3 -> toggleFpsOsd();
                     case KeyEvent.VK_F1 -> showControlsDialog();
-                    case KeyEvent.VK_LEFT, KeyEvent.VK_A -> {
-                        if (!tiltLeft) {
-                            tiltLeft = true;
-                            updateKeyboardTilt();
+                    case KeyEvent.VK_A -> {
+                        if (!keyA) {
+                            keyA = true;
+                            updateKeyboardState();
                         }
                     }
-                    case KeyEvent.VK_RIGHT, KeyEvent.VK_D -> {
-                        if (!tiltRight) {
-                            tiltRight = true;
-                            updateKeyboardTilt();
+                    case KeyEvent.VK_LEFT -> {
+                        if (!keyLeft) {
+                            keyLeft = true;
+                            updateKeyboardState();
                         }
                     }
-                    case KeyEvent.VK_UP, KeyEvent.VK_W -> {
-                        if (!tiltUp) {
-                            tiltUp = true;
-                            updateKeyboardTilt();
+                    case KeyEvent.VK_D -> {
+                        if (!keyD) {
+                            keyD = true;
+                            updateKeyboardState();
                         }
                     }
-                    case KeyEvent.VK_DOWN, KeyEvent.VK_S -> {
-                        if (!tiltDown) {
-                            tiltDown = true;
-                            updateKeyboardTilt();
+                    case KeyEvent.VK_RIGHT -> {
+                        if (!keyRight) {
+                            keyRight = true;
+                            updateKeyboardState();
+                        }
+                    }
+                    case KeyEvent.VK_W -> {
+                        if (!keyW) {
+                            keyW = true;
+                            updateKeyboardState();
+                        }
+                    }
+                    case KeyEvent.VK_UP -> {
+                        if (!keyUp) {
+                            keyUp = true;
+                            updateKeyboardState();
+                        }
+                    }
+                    case KeyEvent.VK_S -> {
+                        if (!keyS) {
+                            keyS = true;
+                            updateKeyboardState();
+                        }
+                    }
+                    case KeyEvent.VK_DOWN -> {
+                        if (!keyDown) {
+                            keyDown = true;
+                            updateKeyboardState();
+                        }
+                    }
+                    case KeyEvent.VK_SPACE -> {
+                        if (!keySpace) {
+                            keySpace = true;
+                            updateKeyboardState();
                         }
                     }
                     case KeyEvent.VK_Z -> {
@@ -1217,21 +1281,41 @@ public final class PouGameWindow extends JFrame {
             @Override
             public void keyReleased(KeyEvent e) {
                 switch (e.getKeyCode()) {
-                    case KeyEvent.VK_LEFT, KeyEvent.VK_A -> {
-                        tiltLeft = false;
-                        updateKeyboardTilt();
+                    case KeyEvent.VK_A -> {
+                        keyA = false;
+                        updateKeyboardState();
                     }
-                    case KeyEvent.VK_RIGHT, KeyEvent.VK_D -> {
-                        tiltRight = false;
-                        updateKeyboardTilt();
+                    case KeyEvent.VK_LEFT -> {
+                        keyLeft = false;
+                        updateKeyboardState();
                     }
-                    case KeyEvent.VK_UP, KeyEvent.VK_W -> {
-                        tiltUp = false;
-                        updateKeyboardTilt();
+                    case KeyEvent.VK_D -> {
+                        keyD = false;
+                        updateKeyboardState();
                     }
-                    case KeyEvent.VK_DOWN, KeyEvent.VK_S -> {
-                        tiltDown = false;
-                        updateKeyboardTilt();
+                    case KeyEvent.VK_RIGHT -> {
+                        keyRight = false;
+                        updateKeyboardState();
+                    }
+                    case KeyEvent.VK_W -> {
+                        keyW = false;
+                        updateKeyboardState();
+                    }
+                    case KeyEvent.VK_UP -> {
+                        keyUp = false;
+                        updateKeyboardState();
+                    }
+                    case KeyEvent.VK_S -> {
+                        keyS = false;
+                        updateKeyboardState();
+                    }
+                    case KeyEvent.VK_DOWN -> {
+                        keyDown = false;
+                        updateKeyboardState();
+                    }
+                    case KeyEvent.VK_SPACE -> {
+                        keySpace = false;
+                        updateKeyboardState();
                     }
                     case KeyEvent.VK_Z -> {
                         synchronized (inputLock) {
@@ -1254,8 +1338,54 @@ public final class PouGameWindow extends JFrame {
         });
     }
 
-    private void updateKeyboardTilt() {
-        consoleController.setKeyboardDirection(tiltLeft, tiltRight, tiltUp, tiltDown);
+    private void updateKeyboardState() {
+        consoleController.setKeyboardInputState(
+                keyA || keyLeft,
+                keyD || keyRight,
+                keyW || keyUp,
+                keyS || keyDown,
+                keySpace);
+    }
+
+    private void releaseAllKeyboardState() {
+        boolean hadAnyKey = keyA || keyLeft || keyD || keyRight || keyW || keyUp || keyS || keyDown || keySpace;
+        keyA = false;
+        keyLeft = false;
+        keyD = false;
+        keyRight = false;
+        keyW = false;
+        keyUp = false;
+        keyS = false;
+        keyDown = false;
+        keySpace = false;
+        if (hadAnyKey) {
+            consoleController.clearKeyboardInputState();
+        }
+        synchronized (inputLock) {
+            if (kbLeftPedal || kbRightPedal) {
+                kbLeftPedal = false;
+                kbRightPedal = false;
+                reconcilePedalsLocked();
+            }
+        }
+    }
+
+    private void startKeyboardTickTimer() {
+        lastKeyboardTickNs = System.nanoTime();
+        keyboardTickTimer = new javax.swing.Timer(16, e -> {
+            long now = System.nanoTime();
+            float dt = (now - lastKeyboardTickNs) / 1_000_000_000f;
+            lastKeyboardTickNs = now;
+            consoleController.tickKeyboard(dt);
+        });
+        keyboardTickTimer.setRepeats(true);
+        keyboardTickTimer.start();
+    }
+
+    private void stopKeyboardTickTimer() {
+        if (keyboardTickTimer != null) {
+            keyboardTickTimer.stop();
+        }
     }
 
     private void reconcilePedalsLocked() {
@@ -1264,50 +1394,14 @@ public final class PouGameWindow extends JFrame {
         if (nextLeft == effectiveLeftPedal && nextRight == effectiveRightPedal) {
             return;
         }
-        boolean leftChanged = (nextLeft != effectiveLeftPedal);
-        boolean rightChanged = (nextRight != effectiveRightPedal);
         effectiveLeftPedal = nextLeft;
         effectiveRightPedal = nextRight;
 
-        if (leftChanged) {
-            emitPedalTransition(true, nextLeft, nextRight);
-        }
-        if (rightChanged) {
-            emitPedalTransition(false, nextRight, nextLeft);
-        }
-    }
-
-    private void emitPedalTransition(boolean isLeftPedal, boolean pressed, boolean otherPedalDown) {
-        int w = session.getSurfaceWidth();
-        int h = session.getSurfaceHeight();
-        float lx = w * 0.12f;
-        float ly = h * 0.85f;
-        float rx = w * 0.88f;
-        float ry = h * 0.85f;
-
-        if (pressed) {
-            if (!otherPedalDown) {
-                int id = isLeftPedal ? 0 : 1;
-                float x = isLeftPedal ? lx : rx;
-                float y = isLeftPedal ? ly : ry;
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_DOWN, new int[]{id}, new float[]{x}, new float[]{y}));
-            } else {
-                int idx = isLeftPedal ? 0 : 1;
-                int action = MotionEvent.ACTION_POINTER_DOWN | (idx << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
-                session.dispatchMotionEvent(MotionEvent.obtain(action, new int[]{0, 1}, new float[]{lx, rx}, new float[]{ly, ry}));
-            }
-        } else {
-            if (otherPedalDown) {
-                int idx = isLeftPedal ? 0 : 1;
-                int action = MotionEvent.ACTION_POINTER_UP | (idx << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
-                session.dispatchMotionEvent(MotionEvent.obtain(action, new int[]{0, 1}, new float[]{lx, rx}, new float[]{ly, ry}));
-            } else {
-                int id = isLeftPedal ? 0 : 1;
-                float x = isLeftPedal ? lx : rx;
-                float y = isLeftPedal ? ly : ry;
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_UP, new int[]{id}, new float[]{x}, new float[]{y}));
-            }
-        }
+        int w = Math.max(120, session.getSurfaceWidth());
+        int h = Math.max(120, session.getSurfaceHeight());
+        pedalTouchBridge.update(
+                nextLeft, w * 0.12f, h * 0.85f,
+                nextRight, w * 0.88f, h * 0.85f);
     }
 
     private float[] panelToSurfaceCoords(int mouseX, int mouseY) {
@@ -1387,6 +1481,7 @@ public final class PouGameWindow extends JFrame {
 
     private void shutdownAndExit() {
         stopMouseIdleAutoHide();
+        stopKeyboardTickTimer();
         stopCheatToggleTimer();
         stopAchievementPollTimer();
         setVisible(false);

@@ -82,6 +82,17 @@ public final class ConsoleGamepadController implements GamepadListener, AutoClos
     private float lastTiltX = Float.NaN;
     private float lastTiltY = Float.NaN;
 
+    // Scene-aware keyboard (WASD / Arrows / Space) state for action minigames
+    private boolean kbLeft = false;
+    private boolean kbRight = false;
+    private boolean kbUp = false;
+    private boolean kbDown = false;
+    private boolean kbSpace = false;
+    private int kbLastHorizDir = 0; // SOCD last-input-wins for crisp A<->D reversal
+    private boolean kbMinigameActive = false;
+    private String kbContextKey = "";
+    private float kbSnapshotRefreshAccumSec = 0f;
+
     // Trigger hysteresis
     private boolean leftTriggerDown = false;
     private boolean rightTriggerDown = false;
@@ -101,7 +112,8 @@ public final class ConsoleGamepadController implements GamepadListener, AutoClos
     // Food Drop (jz0) drag-X state
     private float dragVirtualX = Float.NaN;
 
-    // Beach Volley (zl) 2-pointer multi-touch state
+    // Beach Volley (zl) exact AppView 2-slot multi-touch bridge
+    private final TwoPointerTouchBridge volleyTouchBridge;
     private int volleyMoveDir = 0; // -1 left, 0 none, +1 right
     private boolean volleyJumpDown = false;
 
@@ -143,6 +155,7 @@ public final class ConsoleGamepadController implements GamepadListener, AutoClos
             Consumer<String> toastCallback) {
         this.session = Objects.requireNonNull(session, "session");
         this.inspector = new PouSceneInspector(session);
+        this.volleyTouchBridge = new TwoPointerTouchBridge(session::dispatchMotionEvent);
         this.pedalCallback = pedalCallback != null ? pedalCallback : (l, r) -> {};
         this.toastCallback = toastCallback != null ? toastCallback : s -> {};
         this.gestureExecutor = Executors.newSingleThreadExecutor(r -> {
@@ -224,18 +237,325 @@ public final class ConsoleGamepadController implements GamepadListener, AutoClos
         aimReticleVisible = false;
         DialogSwingBridge.setGamepadHighlightActive(false);
         synchronized (lock) {
+            kbMinigameActive = false;
             releaseActiveMinigameInputsLocked();
         }
     }
 
-    /** Merges keyboard WASD / arrow tilt cleanly with gamepad tilt. */
+    /** Legacy 4-way keyboard tilt entrypoint (delegates to full scene-aware WASD/Arrow/Space handler). */
     public void setKeyboardDirection(boolean left, boolean right, boolean up, boolean down) {
-        float kx = ((right ? 1f : 0f) - (left ? 1f : 0f)) * TILT_SENSITIVITY;
-        float ky = ((down ? 1f : 0f) - (up ? 1f : 0f)) * TILT_SENSITIVITY;
+        setKeyboardInputState(left, right, up, down, kbSpace);
+    }
+
+    /**
+     * Releases all keyboard keys and any active keyboard-driven minigame touches (e.g. on window focus lost).
+     */
+    public void clearKeyboardInputState() {
+        setKeyboardInputState(false, false, false, false, false);
         synchronized (lock) {
-            kbTiltX = kx;
-            kbTiltY = ky;
-            emitCombinedTiltLocked();
+            kbLastHorizDir = 0;
+            if (kbMinigameActive) {
+                kbMinigameActive = false;
+                releaseActiveMinigameInputsLocked();
+            }
+        }
+    }
+
+    /**
+     * Scene-aware keyboard controller for WASD / Arrow Keys / Space across all Pou minigames:
+     * <ul>
+     *   <li><b>Beach Volley ({@code zl}):</b> A/← Left, D/→ Right, W/↑/Space Jump (true 2-pointer multi-touch!).</li>
+     *   <li><b>Cliff Jump ({@code ow}) &amp; Cloud Pass ({@code gx}):</b> W/↑/Space Jump / Double-Jump / Hold-to-Rise.</li>
+     *   <li><b>Cliff Dash ({@code jw}):</b> W/↑ Lane Up, S/↓ Lane Down.</li>
+     *   <li><b>Pet Walk ({@code jj2}):</b> W/↑ Cloud, D/→ Tree, S/↓ Anthill.</li>
+     *   <li><b>Hill Drive ({@code rc1}):</b> A/←/S/↓ Brake/Reverse, D/→/W/↑/Space Gas.</li>
+     *   <li><b>Sky Hop ({@code qj3}) &amp; Water Hop ({@code v74}):</b> A/←/S/↓ Short Hop, D/→/W/↑/Space Long Hop.</li>
+     *   <li><b>Jet Pou ({@code ml1}):</b> W/↑/Space Thrust Flap.</li>
+     *   <li><b>Food Drop ({@code jz0}):</b> Hold A/← or D/→ Smooth Horizontal Drag.</li>
+     *   <li><b>Sky Jump ({@code xj3}), Free Fall ({@code j21}), Tumble ({@code vy3}) &amp; Rooms:</b> Tilt Accelerometer.</li>
+     * </ul>
+     * Never activates gamepad focus rings so the mouse stays 100% free and responsive.
+     */
+    public void setKeyboardInputState(boolean left, boolean right, boolean up, boolean down, boolean space) {
+        boolean prevLeft;
+        boolean prevRight;
+        boolean prevUp;
+        boolean prevDown;
+        boolean prevSpace;
+        boolean anyPressedNow = left || right || up || down || space;
+
+        synchronized (lock) {
+            prevLeft = this.kbLeft;
+            prevRight = this.kbRight;
+            prevUp = this.kbUp;
+            prevDown = this.kbDown;
+            prevSpace = this.kbSpace;
+
+            if (left == prevLeft && right == prevRight && up == prevUp && down == prevDown && space == prevSpace) {
+                return;
+            }
+
+            if (left && !prevLeft) {
+                kbLastHorizDir = -1;
+            } else if (right && !prevRight) {
+                kbLastHorizDir = 1;
+            } else if (!left && !right) {
+                kbLastHorizDir = 0;
+            }
+
+            this.kbLeft = left;
+            this.kbRight = right;
+            this.kbUp = up;
+            this.kbDown = down;
+            this.kbSpace = space;
+
+            // If user starts pressing keyboard while gamepad mode was active, hand control cleanly to keyboard
+            if (anyPressedNow && controllerModeActive) {
+                controllerModeActive = false;
+                focusVisible = false;
+                activeTouchGrabHighlight = false;
+                aimReticleVisible = false;
+                DialogSwingBridge.setGamepadHighlightActive(false);
+            }
+        }
+
+        PouSceneInspector.SceneSnapshot snap = inspector.inspect();
+        this.latestSnapshot = snap;
+
+        synchronized (lock) {
+            if (!snap.contextKey().equals(kbContextKey)) {
+                kbContextKey = snap.contextKey();
+                if (kbMinigameActive) {
+                    kbMinigameActive = false;
+                    releaseActiveMinigameInputsLocked();
+                }
+                dragVirtualX = snap.extraX();
+            }
+
+            if (isKeyboardTouchMinigame(snap.kind())) {
+                // Zero accelerometer tilt so touch-based minigames never receive stray tilt
+                kbTiltX = 0f;
+                kbTiltY = 0f;
+                emitCombinedTiltLocked();
+
+                kbMinigameActive = anyPressedNow || volleyTouchBridge.isAnyActive()
+                        || holdJumpTouchDown || lastPedalLeft || lastPedalRight || virtualTouchDown;
+
+                boolean leftRise = left && !prevLeft;
+                boolean rightRise = right && !prevRight;
+                boolean upRise = up && !prevUp;
+                boolean downRise = down && !prevDown;
+                boolean spaceRise = space && !prevSpace;
+
+                applyKeyboardTouchMinigameLocked(
+                        snap, left, right, up, down, space,
+                        leftRise, rightRise, upRise, downRise, spaceRise);
+            } else {
+                // Release any lingering action-minigame touches when in menus, overlays, or tilt games
+                if (kbMinigameActive) {
+                    kbMinigameActive = false;
+                    releaseActiveMinigameInputsLocked();
+                }
+                kbTiltX = ((right ? 1f : 0f) - (left ? 1f : 0f)) * TILT_SENSITIVITY;
+                kbTiltY = ((down ? 1f : 0f) - (up ? 1f : 0f)) * TILT_SENSITIVITY;
+                emitCombinedTiltLocked();
+            }
+        }
+    }
+
+    /**
+     * Periodic (~60 Hz) keyboard update called by {@code PouGameWindow} for smooth continuous
+     * horizontal drag in Food Drop ({@code jz0}) and automatic cleanup when a minigame ends or pauses.
+     */
+    public void tickKeyboard(float dtSec) {
+        if (controllerModeActive) {
+            return;
+        }
+        boolean anyHeld;
+        boolean active;
+        synchronized (lock) {
+            anyHeld = kbLeft || kbRight || kbUp || kbDown || kbSpace;
+            active = kbMinigameActive;
+        }
+        if (!anyHeld && !active) {
+            return;
+        }
+
+        float dt = Math.max(0.001f, Math.min(0.1f, dtSec));
+        kbSnapshotRefreshAccumSec += dt;
+        PouSceneInspector.SceneSnapshot snap = this.latestSnapshot;
+        if (snap == null || snap == PouSceneInspector.SceneSnapshot.EMPTY
+                || kbSnapshotRefreshAccumSec >= 0.05f
+                || snap.kind() == PouSceneInspector.SceneKind.MINIGAME_DRAG_X) {
+            kbSnapshotRefreshAccumSec = 0f;
+            snap = inspector.inspect();
+            this.latestSnapshot = snap;
+        }
+
+        synchronized (lock) {
+            if (controllerModeActive) {
+                return;
+            }
+            if (!snap.contextKey().equals(kbContextKey)) {
+                kbContextKey = snap.contextKey();
+                if (kbMinigameActive) {
+                    kbMinigameActive = false;
+                    releaseActiveMinigameInputsLocked();
+                }
+                dragVirtualX = snap.extraX();
+                if (!isKeyboardTouchMinigame(snap.kind())) {
+                    kbTiltX = ((kbRight ? 1f : 0f) - (kbLeft ? 1f : 0f)) * TILT_SENSITIVITY;
+                    kbTiltY = ((kbDown ? 1f : 0f) - (kbUp ? 1f : 0f)) * TILT_SENSITIVITY;
+                    emitCombinedTiltLocked();
+                }
+                return;
+            }
+
+            if (snap.kind() == PouSceneInspector.SceneKind.MINIGAME_DRAG_X) {
+                int horiz = resolveKeyboardHorizontalDirLocked();
+                if (horiz != 0) {
+                    float vw = Math.max(200f, snap.virtualWidth());
+                    float scale = snap.scale();
+                    if (Float.isNaN(dragVirtualX) || dragVirtualX < 0f || dragVirtualX > vw) {
+                        dragVirtualX = snap.extraX();
+                    }
+                    dragVirtualX = GamepadMath.clamp(dragVirtualX + horiz * vw * 1.15f * dt, 36f, vw - 36f);
+                    float sx = dragVirtualX * scale;
+                    float sy = Math.max(snap.virtualHeight() * 0.6f, snap.extraY()) * scale;
+                    updateContinuousSingleTouchLocked(true, sx, sy);
+                    kbMinigameActive = true;
+                } else if (virtualTouchDown) {
+                    updateContinuousSingleTouchLocked(false, virtualTouchX, virtualTouchY);
+                    kbMinigameActive = false;
+                }
+            }
+        }
+    }
+
+    private static boolean isKeyboardTouchMinigame(PouSceneInspector.SceneKind kind) {
+        return switch (kind) {
+            case MINIGAME_VOLLEY,
+                 MINIGAME_HOLD_JUMP,
+                 MINIGAME_SWIPE_LANES,
+                 MINIGAME_SWIPE_3WAY,
+                 MINIGAME_PEDAL,
+                 MINIGAME_TWO_HOP,
+                 MINIGAME_TAP_FLAP,
+                 MINIGAME_DRAG_X -> true;
+            default -> false;
+        };
+    }
+
+    private int resolveKeyboardHorizontalDirLocked() {
+        if (kbLeft && kbRight) {
+            return kbLastHorizDir;
+        }
+        if (kbLeft) {
+            return -1;
+        }
+        if (kbRight) {
+            return 1;
+        }
+        return 0;
+    }
+
+    private void applyKeyboardTouchMinigameLocked(
+            PouSceneInspector.SceneSnapshot snap,
+            boolean left, boolean right, boolean up, boolean down, boolean space,
+            boolean leftRise, boolean rightRise, boolean upRise, boolean downRise, boolean spaceRise) {
+        float sw = Math.max(120, session.getSurfaceWidth());
+        float sh = Math.max(120, session.getSurfaceHeight());
+
+        switch (snap.kind()) {
+            case MINIGAME_VOLLEY -> {
+                int move = resolveKeyboardHorizontalDirLocked();
+                boolean jump = up || space;
+                updateVolleyMultiTouchLocked(move, jump);
+                kbMinigameActive = (move != 0 || jump || volleyTouchBridge.isAnyActive());
+            }
+            case MINIGAME_HOLD_JUMP -> {
+                // Cliff Jump (ow) & Cloud Pass (gx): press W / Up / Space to jump/rise, release for double-jump/fall
+                boolean hold = up || space;
+                float cx = sw * 0.5f;
+                float cy = sh * 0.62f;
+                if (hold && !holdJumpTouchDown) {
+                    holdJumpTouchDown = true;
+                    session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_DOWN, cx, cy));
+                } else if (!hold && holdJumpTouchDown) {
+                    holdJumpTouchDown = false;
+                    session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_UP, cx, cy));
+                }
+                kbMinigameActive = holdJumpTouchDown;
+            }
+            case MINIGAME_SWIPE_LANES -> {
+                // Cliff Dash (jw): W / Up = switch lane up, S / Down = switch lane down
+                float cx = sw * 0.5f;
+                float cy = sh * 0.55f;
+                float dist = Math.max(180f, 240f * snap.scale());
+                if (upRise) {
+                    runCrispSwipe(cx, cy + dist * 0.4f, cx, cy - dist * 0.6f);
+                } else if (downRise) {
+                    runCrispSwipe(cx, cy - dist * 0.4f, cx, cy + dist * 0.6f);
+                }
+            }
+            case MINIGAME_SWIPE_3WAY -> {
+                // Pet Walk (jj2): W/Up = Cloud, D/Right = Tree, S/Down = Anthill
+                float cx = sw * 0.5f;
+                float cy = sh * 0.55f;
+                float dist = Math.max(180f, 240f * snap.scale());
+                if (upRise) {
+                    runCrispSwipe(cx, cy + dist * 0.4f, cx, cy - dist * 0.6f);
+                } else if (rightRise) {
+                    runCrispSwipe(cx - dist * 0.4f, cy, cx + dist * 0.6f, cy);
+                } else if (downRise) {
+                    runCrispSwipe(cx, cy - dist * 0.4f, cx, cy + dist * 0.6f);
+                }
+            }
+            case MINIGAME_PEDAL -> {
+                // Hill Drive (rc1): A/Left/S/Down = Brake/Reverse, D/Right/W/Up/Space = Gas
+                boolean pedalLeft = left || down;
+                boolean pedalRight = right || up || space;
+                if (pedalLeft != lastPedalLeft || pedalRight != lastPedalRight) {
+                    lastPedalLeft = pedalLeft;
+                    lastPedalRight = pedalRight;
+                    pedalCallback.accept(pedalLeft, pedalRight);
+                }
+                kbMinigameActive = pedalLeft || pedalRight;
+            }
+            case MINIGAME_TWO_HOP -> {
+                // Sky Hop (qj3) & Water Hop (v74): A/Left/S/Down = 1-step Left, D/Right/W/Up/Space = 2-step Right
+                if (leftRise || downRise) {
+                    tapSurfaceFast(sw * 0.25f, sh * 0.65f, 55L);
+                } else if (rightRise || upRise || spaceRise) {
+                    tapSurfaceFast(sw * 0.75f, sh * 0.65f, 55L);
+                }
+            }
+            case MINIGAME_TAP_FLAP -> {
+                // Jet Pou (ml1): W / Up / Space triggers a crisp jetpack burst on each key press
+                if (upRise || spaceRise) {
+                    tapSurfaceFast(sw * 0.5f, sh * 0.62f, 38L);
+                }
+            }
+            case MINIGAME_DRAG_X -> {
+                // Food Drop (jz0): start immediate drag on A/D press and release touch on release so mouse stays free
+                int horiz = resolveKeyboardHorizontalDirLocked();
+                if (horiz != 0) {
+                    float vw = Math.max(200f, snap.virtualWidth());
+                    float scale = snap.scale();
+                    if (Float.isNaN(dragVirtualX) || dragVirtualX < 0f || dragVirtualX > vw) {
+                        dragVirtualX = snap.extraX();
+                    }
+                    float sx = dragVirtualX * scale;
+                    float sy = Math.max(snap.virtualHeight() * 0.6f, snap.extraY()) * scale;
+                    updateContinuousSingleTouchLocked(true, sx, sy);
+                    kbMinigameActive = true;
+                } else if (virtualTouchDown) {
+                    updateContinuousSingleTouchLocked(false, virtualTouchX, virtualTouchY);
+                    kbMinigameActive = false;
+                }
+            }
+            default -> {
+            }
         }
     }
 
@@ -1342,57 +1662,9 @@ public final class ConsoleGamepadController implements GamepadListener, AutoClos
         float sh = Math.max(120, session.getSurfaceHeight());
         float y = sh * 0.85f;
         float moveX = (newMoveDir < 0) ? sw * 0.125f : sw * 0.375f;
-        float prevMoveX = (volleyMoveDir < 0) ? sw * 0.125f : sw * 0.375f;
         float jumpX = sw * 0.75f;
 
-        boolean hadMove = volleyMoveDir != 0;
-        boolean hasMove = newMoveDir != 0;
-        boolean hadJump = volleyJumpDown;
-        boolean hasJump = newJumpDown;
-
-        // Release old pointers cleanly first, then press/move new ones
-        if (hadMove && !hasMove) {
-            if (hadJump) {
-                int action = MotionEvent.ACTION_POINTER_UP | (0 << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
-                session.dispatchMotionEvent(MotionEvent.obtain(action, new int[] { 0, 1 }, new float[] { prevMoveX, jumpX }, new float[] { y, y }));
-            } else {
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_UP, new int[] { 0 }, new float[] { prevMoveX }, new float[] { y }));
-            }
-            hadMove = false;
-        }
-        if (hadJump && !hasJump) {
-            if (hadMove) {
-                int action = MotionEvent.ACTION_POINTER_UP | (1 << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
-                session.dispatchMotionEvent(MotionEvent.obtain(action, new int[] { 0, 1 }, new float[] { prevMoveX, jumpX }, new float[] { y, y }));
-            } else {
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_UP, new int[] { 1 }, new float[] { jumpX }, new float[] { y }));
-            }
-            hadJump = false;
-        }
-        if (hasMove && !hadMove) {
-            if (hadJump) {
-                int action = MotionEvent.ACTION_POINTER_DOWN | (0 << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
-                session.dispatchMotionEvent(MotionEvent.obtain(action, new int[] { 0, 1 }, new float[] { moveX, jumpX }, new float[] { y, y }));
-            } else {
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_DOWN, new int[] { 0 }, new float[] { moveX }, new float[] { y }));
-            }
-            hadMove = true;
-        } else if (hasMove && newMoveDir != volleyMoveDir) {
-            if (hadJump) {
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_MOVE, new int[] { 0, 1 }, new float[] { moveX, jumpX }, new float[] { y, y }));
-            } else {
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_MOVE, new int[] { 0 }, new float[] { moveX }, new float[] { y }));
-            }
-        }
-        if (hasJump && !hadJump) {
-            if (hadMove) {
-                int action = MotionEvent.ACTION_POINTER_DOWN | (1 << MotionEvent.ACTION_POINTER_INDEX_SHIFT);
-                session.dispatchMotionEvent(MotionEvent.obtain(action, new int[] { 0, 1 }, new float[] { moveX, jumpX }, new float[] { y, y }));
-            } else {
-                session.dispatchMotionEvent(MotionEvent.obtain(MotionEvent.ACTION_DOWN, new int[] { 1 }, new float[] { jumpX }, new float[] { y }));
-            }
-        }
-
+        volleyTouchBridge.update(newMoveDir != 0, moveX, y, newJumpDown, jumpX, y);
         volleyMoveDir = newMoveDir;
         volleyJumpDown = newJumpDown;
     }
@@ -1413,8 +1685,10 @@ public final class ConsoleGamepadController implements GamepadListener, AutoClos
         if (virtualTouchDown) {
             updateContinuousSingleTouchLocked(false, virtualTouchX, virtualTouchY);
         }
-        if (volleyMoveDir != 0 || volleyJumpDown) {
-            updateVolleyMultiTouchLocked(0, false);
+        if (volleyMoveDir != 0 || volleyJumpDown || volleyTouchBridge.isAnyActive()) {
+            volleyTouchBridge.releaseAll();
+            volleyMoveDir = 0;
+            volleyJumpDown = false;
         }
         gridSlideActive = false;
         gridSlideByRightStick = false;

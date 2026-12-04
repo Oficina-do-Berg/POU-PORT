@@ -77,7 +77,12 @@ class ConsoleFocusNavTest {
 
     @Test
     void navigatesKitchenShopAndSwitchesRoomsWithConsoleFocus() throws Exception {
-        Path apk = Path.of("C:/Users/berg/Desktop/pou port to pc/Pou_1.4.141_APKPure.apk");
+        Path apk = java.util.stream.Stream.of(
+                        "C:/Users/berg/Desktop/pou port to pc/jogo.apk",
+                        "C:/Users/berg/Desktop/pou port to pc/PouPC/saves/apk/pou.apk",
+                        "C:/Users/berg/Desktop/pou port to pc/Pou_1.4.141_APKPure.apk")
+                .map(Path::of).filter(Files::isRegularFile).findFirst().orElse(null);
+        org.junit.jupiter.api.Assumptions.assumeTrue(apk != null, "Local Pou APK not present");
         Path root = BRAIN.resolve("scratch/console_nav_test_userdata");
         Files.createDirectories(root.resolve("prefs"));
         Path savedPref = BRAIN.resolve("scratch/live_boot_userdata/prefs/me.pou.app_preferences.json");
